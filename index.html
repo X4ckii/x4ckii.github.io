@@ -13,6 +13,7 @@
     --line:#e8ebf4; --line-2:#dde1ef;
     --card:#ffffff;
     --xmas-red:#d92b3f; --xmas-green:#1a9b5c; --xmas-gold:#e8b73a;
+    --accent:#6366f1; --accent2:#4338ca;
     --shadow-sm:0 1px 2px rgba(0,0,0,.15);
     --shadow-md:0 2px 4px rgba(0,0,0,.2), 0 12px 28px -12px rgba(0,0,0,.4);
     --shadow-lg:0 4px 8px rgba(0,0,0,.25), 0 24px 48px -20px rgba(0,0,0,.5);
@@ -173,7 +174,6 @@
   .row-sub input{flex:1;min-width:140px;font-size:14px;padding:10px 13px}
   .lbl{font-size:12px;color:var(--muted);flex:none;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 
-  /* photo row in add form */
   .row-media{display:flex;gap:10px;align-items:stretch;margin-top:10px;flex-wrap:wrap;}
   .photo-btn{
     display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
@@ -250,7 +250,6 @@
   .card.from-a{border-left:3px solid var(--a2)}
   .card.from-b{border-left:3px solid var(--b2)}
 
-  /* media box — bigger now to fit images */
   .media{width:64px;height:64px;border-radius:14px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;
     background:linear-gradient(150deg,#f6f8ff,#eef1fb);border:1px solid rgba(20,25,45,.05);box-shadow:inset 0 1px 0 #fff;}
   .media .fallback{font-size:24px;filter:saturate(1.1);line-height:1}
@@ -315,7 +314,6 @@
   .dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
   .dlg-actions .act{padding:10px 16px;font-size:13.5px}
 
-  /* edit dialog image */
   .photo-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;}
   .photo-row input[type=text]{flex:1;min-width:140px;font-size:13px;padding:9px 11px;}
   .photo-preview-wrap{display:flex;gap:10px;align-items:center;padding:8px 10px;background:#f6f8ff;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;}
@@ -571,7 +569,6 @@
   </div>
 </dialog>
 
-<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -583,7 +580,7 @@
      ⚠️  ВАЖНО: ВСТАВЬТЕ СЮДА СВОЙ firebaseConfig
      ============================================================ */
   const firebaseConfig = {
-    apiKey: "AIzaSyARkAnK5MNCT9aMRsHkhX6ThNsG5fOBQok",
+  apiKey: "AIzaSyARkAnK5MNCT9aMRsHkhX6ThNsG5fOBQok",
   authDomain: "wishlist-2e598.firebaseapp.com",
   databaseURL: "https://wishlist-2e598-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "wishlist-2e598",
@@ -608,7 +605,6 @@
   }
   const useFirebase = !!(db && CONFIGURED);
 
-  // Глобальный хелпер для битых картинок
   window.__imgErr = function(el){
     const parent = el.parentElement;
     el.remove();
@@ -676,7 +672,6 @@
 
   /* ================== УТИЛИТЫ ДЛЯ КАРТИНОК ================== */
 
-  // Сжатие изображения (file → data URL)
   function compressImage(file, maxSize, quality){
     maxSize = maxSize || 500;
     quality = quality || 0.75;
@@ -698,9 +693,8 @@
           canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
-          try {
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          } catch(e) { reject(e); }
+          try { resolve(canvas.toDataURL('image/jpeg', quality)); }
+          catch(e) { reject(e); }
         };
         img.onerror = () => reject(new Error('Invalid image'));
         img.src = e.target.result;
@@ -710,26 +704,103 @@
     });
   }
 
-  // Автозагрузка картинки с сайта-товара через Microlink API
+  /* ---------- НОВАЯ АВТОЗАГРУЗКА КАРТИНКИ (Microlink + CORS-прокси + Ozon) ---------- */
+
+  // CORS-прокси (пробуются по очереди)
+  const CORS_PROXIES = [
+    url => `https://proxy.cors.dev/${url}`,
+    url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+    url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+  ];
+
+  /**
+   * Загружает картинку товара по URL:
+   *   1) Microlink API (быстро, работает для большинства сайтов)
+   *   2) Прямой шаблон Ozon (быстро, но не 100% для всех товаров)
+   *   3) CORS-прокси: получаем HTML и парсим og:image / twitter:image
+   */
   async function fetchProductImage(productUrl){
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    // 1) Microlink
     try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
       const res = await fetch(
         `https://api.microlink.io/?url=${encodeURIComponent(productUrl)}`,
         { signal: controller.signal }
       );
       clearTimeout(timer);
-      if (!res.ok) return null;
-      const data = await res.json();
-      if (data && data.status === 'success' && data.data && data.data.image && data.data.image.url) {
-        return data.data.image.url;
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.status === 'success' && data.data && data.data.image && data.data.image.url) {
+          return data.data.image.url;
+        }
       }
-      return null;
-    } catch(e) {
-      clearTimeout(timer);
-      return null;
+    } catch(e) { /* идём дальше */ }
+
+    // 2) Прямой шаблон Ozon
+    const ozonImg = tryDirectOzonImage(productUrl);
+    if (ozonImg) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        const head = await fetch(ozonImg, { method: 'HEAD', signal: controller.signal });
+        clearTimeout(timer);
+        if (head.ok) return ozonImg;
+      } catch(e) { /* HEAD не прошёл — попробуем через прокси */ }
     }
+
+    // 3) CORS-прокси + парсинг og:image
+    for (const makeProxyUrl of CORS_PROXIES) {
+      try {
+        const proxyUrl = makeProxyUrl(productUrl);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const res = await fetch(proxyUrl, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) continue;
+
+        const html = await res.text();
+        const img = extractOgImage(html, productUrl);
+        if (img) return img;
+      } catch(e) { /* пробуем следующий прокси */ }
+    }
+
+    return null;
+  }
+
+  /**
+   * Прямой URL картинки Ozon по ID товара.
+   * Пример: https://www.ozon.ru/product/kofe-123456789/ → ID = 123456789
+   */
+  function tryDirectOzonImage(productUrl){
+    try {
+      const url = new URL(productUrl);
+      if (!/ozon\.ru$/i.test(url.hostname)) return null;
+      const match = url.pathname.match(/(\d{6,})/g);
+      if (!match) return null;
+      const id = match[match.length - 1];
+      return `https://ir.ozone.ru/s3/multimedia-1-${id.slice(-1)}/${id}.jpg`;
+    } catch(e) { return null; }
+  }
+
+  /**
+   * Извлекает og:image / twitter:image из HTML.
+   */
+  function extractOgImage(html, baseUrl){
+    const patterns = [
+      /<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i,
+      /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image(?::secure_url)?["']/i,
+      /<meta[^>]+name=["']twitter:image(?::src)?["'][^>]+content=["']([^"']+)["']/i,
+      /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image(?::src)?["']/i,
+    ];
+    for (const re of patterns) {
+      const m = html.match(re);
+      if (m && m[1]) {
+        try { return new URL(m[1], baseUrl || location.href).href; }
+        catch(e) { return m[1]; }
+      }
+    }
+    return null;
   }
 
   /* ================== ПРИЛОЖЕНИЕ ================== */
@@ -756,7 +827,7 @@
       }
     } catch(e){
       if (e && e.name === 'QuotaExceededError') {
-        console.warn('Локальное хранилище переполнено. Добавляйте фото меньшего размера или подключите Firebase.');
+        console.warn('Локальное хранилище переполнено.');
       }
     }
   }
@@ -793,6 +864,7 @@
       state.items.forEach(it => {
         if(!it.owner) it.owner = 'a';
         if(!it.addedBy) it.addedBy = it.owner;
+        if (it.doneBy !== 'a' && it.doneBy !== 'b') it.doneBy = null;
       });
       renderAll();
     }, error => { console.error('Firebase read error:', error); });
@@ -904,24 +976,27 @@
     } catch(e){ return ''; }
   }
 
-  /* ---------- вкладки ---------- */
+  /* ---------- ВКЛАДКИ ---------- */
   function tabDefs(){
     const p = other(state.me);
     return [
       { id:'mine',     label:'Мои желания' },
       { id:'incoming', label:'🎁 Мне от ' + state.people[p] },
-      { id:'outgoing', label:'Я дарю ' + state.people[p] },
+      { id:'wishlist', label:'🛍 Вишлист ' + state.people[p] },
       { id:'bought',   label:'Куплено' }
     ];
   }
 
   function tabItems(id){
     const me = state.me, p = other(me);
-    if(id === 'mine')     return state.items.filter(i => i.owner === me && !i.done && i.addedBy === me);
-    if(id === 'incoming') return state.items.filter(i => i.owner === me && !i.done && i.addedBy === p);
-    if(id === 'outgoing') return state.items.filter(i => i.owner === p && !i.done && i.addedBy === me);
+    const desc = arr => arr.slice().sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    if(id === 'mine')     return desc(state.items.filter(i => i.owner === me && !i.done && i.addedBy === me));
+    if(id === 'incoming') return desc(state.items.filter(i => i.owner === me && !i.done && i.addedBy === p));
+    if(id === 'wishlist') return desc(state.items.filter(i => i.owner === p && !i.done));
     if(id === 'bought'){
-      return state.items.filter(i => i.addedBy === me && i.done)
+      return state.items
+        .filter(i => i.done && (i.owner === me || i.addedBy === me || i.doneBy === me))
         .sort((a,b) => (b.doneAt || b.createdAt || 0) - (a.doneAt || a.createdAt || 0));
     }
     return [];
@@ -972,7 +1047,7 @@
     const h = $('#hint');
     if(ui.target !== state.me){
       const p = other(state.me);
-      h.textContent = `🎁 Это подарок для ${state.people[p]} — появится во вкладке «Я дарю ${state.people[p]}»`;
+      h.textContent = `🎁 Это подарок для ${state.people[p]} — появится во вкладке «Вишлист ${state.people[p]}»`;
       h.classList.add('show');
     } else {
       h.classList.remove('show');
@@ -999,7 +1074,11 @@
         ? `<span class="badge ${cls}">🎁 от ${esc(state.people[it.addedBy])}</span>`
         : `<span class="badge ${cls}">🎁 для ${esc(state.people[it.owner])}</span>`;
     }
-    if(it.done) badges += `<span class="badge done">✓ куплено</span>`;
+    if(it.done){
+      const byName = it.doneBy ? state.people[it.doneBy] : null;
+      const byTxt = byName ? ` · ${byName}` : '';
+      badges += `<span class="badge done">✓ куплено${esc(byTxt)}</span>`;
+    }
 
     let media;
     if (it.image) {
@@ -1017,6 +1096,8 @@
       ? `<a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>`
       : `<div class="card-title">${esc(it.title)}</div>`;
 
+    const doneLabel = it.done ? '↩ Вернуть' : '✓ Куплено';
+
     return `<article class="card ${isGift ? 'from-' + it.addedBy : ''} ${it.done ? 'done' : ''}" data-id="${it.id}">
       ${media}
       <div class="card-body">
@@ -1027,7 +1108,7 @@
         ${host ? `<a class="host" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(host)} ↗</a>` : ''}
         <div class="actions">
           <button type="button" class="act done-btn ${it.done?'on':''}" data-act="done">
-            ${it.done ? '↩ Вернуть' : '✓ Куплено'}
+            ${doneLabel}
           </button>
           <button type="button" class="act icon" data-act="edit" title="Изменить">✎</button>
           <button type="button" class="act icon" data-act="del" title="Удалить">🗑</button>
@@ -1047,13 +1128,13 @@
     const subs = {
       mine:     'Ваши желания — то, что вы добавили сами',
       incoming: `${state.people[p]} планирует подарить вам`,
-      outgoing: `Ваши планы подарков для ${state.people[p]}`,
-      bought:   'Купленные подарки, которые вы добавили'
+      wishlist: `Желания ${state.people[p]} — отметьте, что уже купили`,
+      bought:   'Купленные подарки'
     };
     const empties = {
       mine:     'Пока нет желаний. Добавьте первое',
       incoming: `Пока нет планов подарков от ${state.people[p]}`,
-      outgoing: `Вы пока не выбрали подарок для ${state.people[p]}`,
+      wishlist: `У ${state.people[p]} пока нет желаний`,
       bought:   'Здесь появятся купленные подарки'
     };
 
@@ -1079,7 +1160,7 @@
     renderList();
   }
 
-  /* ---------- pending image (add form) ---------- */
+  /* ---------- pending image ---------- */
   function setPendingImage(url, info){
     ui.pendingImage = url;
     ui.pendingImageInfo = info || '';
@@ -1102,9 +1183,7 @@
     try {
       const dataUrl = await compressImage(file);
       setPendingImage(dataUrl, 'Загружено с устройства');
-    } catch(err) {
-      alert('Не удалось обработать фото');
-    }
+    } catch(err) { alert('Не удалось обработать фото'); }
     e.target.value = '';
   });
 
@@ -1154,6 +1233,7 @@
       owner: target,
       addedBy: state.me,
       done: false,
+      doneBy: null,
       createdAt: Date.now(),
       doneAt: null
     };
@@ -1167,7 +1247,7 @@
     clearPendingImage();
     ui.urlFetchedOnce = false;
 
-    ui.tab = (target === state.me) ? 'mine' : 'outgoing';
+    ui.tab = (target === state.me) ? 'mine' : 'wishlist';
     renderTabs(); renderList();
     inp.focus();
   });
@@ -1180,7 +1260,6 @@
     const url = asUrl(v);
     const h = $('#hint');
 
-    // подсказка про ссылку
     if (url && ui.target === state.me) {
       h.textContent = `🔗 Будет добавлено как ссылка · ${hostOf(url)}`;
       h.classList.add('show');
@@ -1188,7 +1267,6 @@
       updateHint();
     }
 
-    // автозагрузка картинки
     if (url && !ui.pendingImage && !ui.urlFetchedOnce) {
       fetchDebounce = setTimeout(async () => {
         if ($('#itemInput').value.trim() !== v) return;
@@ -1201,11 +1279,9 @@
         }
 
         const imgUrl = await fetchProductImage(url);
-
         if (imgUrl && !ui.pendingImage) {
           setPendingImage(imgUrl, 'Фото с ' + hostOf(url));
         }
-
         if ($('#itemInput').value.trim() === v && ui.target === state.me) {
           h.textContent = `🔗 Будет добавлено как ссылка · ${hostOf(url)}`;
         }
@@ -1243,6 +1319,7 @@
     if(a === 'done'){
       item.done = !item.done;
       item.doneAt = item.done ? Date.now() : null;
+      item.doneBy = item.done ? state.me : null;
       updateItemInStorage(item);
     } else if(a === 'del'){
       if(confirm(`Удалить «${item.title}» из списка?`)){
@@ -1298,9 +1375,7 @@
       editImage = dataUrl;
       $('#eImageUrl').value = '';
       renderEditImagePreview();
-    } catch(err) {
-      alert('Не удалось обработать фото');
-    }
+    } catch(err) { alert('Не удалось обработать фото'); }
     e.target.value = '';
   });
 
@@ -1326,8 +1401,17 @@
       it.note = $('#eNote').value.trim();
       it.image = editImage || '';
       it.owner = $('#eOwner').value;
+
+      const wasDone = it.done;
       it.done = $('#eDone').checked;
-      if(it.done && !it.doneAt) it.doneAt = Date.now();
+      if (it.done && !wasDone) {
+        it.doneAt = Date.now();
+        it.doneBy = state.me;
+      }
+      if (!it.done) {
+        it.doneAt = null;
+        it.doneBy = null;
+      }
       updateItemInStorage(it);
     }
     editingId = null;
@@ -1416,6 +1500,7 @@
           owner: (i.owner === 'b' ? 'b' : 'a'),
           addedBy: (i.addedBy === 'b' ? 'b' : (i.addedBy === 'a' ? 'a' : (i.owner === 'b' ? 'b' : 'a'))),
           done: !!i.done,
+          doneBy: (i.doneBy === 'a' || i.doneBy === 'b') ? i.doneBy : null,
           doneAt: i.doneAt || null,
           createdAt: i.createdAt || Date.now()
         }));
