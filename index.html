@@ -73,13 +73,9 @@
     radial-gradient(ellipse 60% 40% at 80% 100%, rgba(244,63,94,.1), transparent 70%);}
   .content-glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 700px 900px at 50% 35%, rgba(255,255,255,.05), transparent 70%);}
 
-  /* Фоновые деревья */
   .trees{position:fixed;bottom:0;left:0;right:0;width:100%;height:clamp(120px,22vh,230px);pointer-events:none;z-index:0;}
-
-  /* Фоновый снег — за окнами */
   #snowCanvas{position:fixed;inset:0;pointer-events:none;z-index:0;width:100%;height:100%;}
 
-  /* ============ ЁЛКА СЛЕВА (больше) ============ */
   .xmas-scene{
     position:fixed;left:10px;bottom:0;width:320px;height:550px;
     z-index:0;pointer-events:none;
@@ -95,7 +91,6 @@
   @keyframes starPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(232,183,58,.8))}50%{filter:drop-shadow(0 0 12px rgba(232,183,58,1))}}
   @media(max-width:1100px){.xmas-scene{display:none;}}
 
-  /* ============ СНЕГОВИКИ СПРАВА ============ */
   .snowmen-scene{
     position:fixed;right:10px;bottom:0;
     z-index:0;pointer-events:none;
@@ -107,7 +102,6 @@
   .snowmen-scene .snowman2{width:130px;height:280px;margin-left:-25px;}
   @media(max-width:1200px){.snowmen-scene{display:none;}}
 
-  /* ============ ДЕД МОРОЗ НА САНЯХ — 3 РАЗНЫЕ АНИМАЦИИ ============ */
   .santa-fly{
     position:fixed;top:14%;right:-280px;width:260px;height:110px;
     z-index:0;pointer-events:none;opacity:0;
@@ -146,7 +140,6 @@
     .santa-fly{width:180px;height:76px;right:-200px;top:12%;}
   }
 
-  /* Гирлянда на всю ширину */
   .garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:6;pointer-events:none;display:block;}
   .garland-wire{position:absolute;top:0;left:0;right:0;height:2px;
     background:linear-gradient(90deg, transparent, rgba(232,183,58,.45) 2%, rgba(232,183,58,.45) 98%, transparent);
@@ -693,7 +686,6 @@
 <div class="horizon-glow" aria-hidden="true"></div>
 <div class="content-glow" aria-hidden="true"></div>
 
-<!-- ============ ДЕРЕВЬЯ НА ЗАДНЕМ ФОНЕ ============ -->
 <svg class="trees" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
   <g fill="#1a2547" opacity=".75">
     <polygon points="110,240 140,130 170,240"/>
@@ -720,7 +712,6 @@
   </g>
 </svg>
 
-<!-- ============ ЁЛКА СЛЕВА (увеличена) ============ -->
 <div class="xmas-scene" aria-hidden="true">
   <svg viewBox="0 0 320 550" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -729,31 +720,21 @@
         <stop offset="100%" stop-color="#e8b73a" stop-opacity="0"/>
       </radialGradient>
     </defs>
-
-    <!-- Звезда наверху -->
     <g class="xmas-star-group">
       <circle cx="160" cy="30" r="26" fill="url(#starGlow)"/>
       <polygon points="160,8 163,22 178,22 166,32 171,46 160,37 149,46 154,32 142,22 157,22" fill="#e8b73a"/>
       <polygon points="160,14 162,23 171,23 163,30 166,38 160,33 154,38 157,30 149,23 158,23" fill="#fff3b0"/>
     </g>
-
-    <!-- Ствол -->
     <rect x="140" y="390" width="40" height="55" fill="#5d4037" rx="3"/>
     <rect x="140" y="390" width="40" height="8" fill="#4e342e"/>
-
-    <!-- 4 яруса ёлки -->
     <polygon points="160,55 118,145 202,145" fill="#0f5d2d"/>
     <polygon points="160,110 92,225 228,225" fill="#117330"/>
     <polygon points="160,175 66,305 254,305" fill="#0f5d2d"/>
     <polygon points="160,240 42,388 278,388" fill="#117330"/>
-
-    <!-- Мишура -->
     <path d="M120,142 Q160,168 200,142" stroke="#e8b73a" stroke-width="2.5" fill="none" stroke-dasharray="5 4" opacity=".9"/>
     <path d="M96,220 Q160,252 224,220" stroke="#e8b73a" stroke-width="2.5" fill="none" stroke-dasharray="5 4" opacity=".9"/>
     <path d="M72,300 Q160,336 248,300" stroke="#e8b73a" stroke-width="2.5" fill="none" stroke-dasharray="5 4" opacity=".9"/>
     <path d="M50,384 Q160,424 270,384" stroke="#e8b73a" stroke-width="2.5" fill="none" stroke-dasharray="5 4" opacity=".9"/>
-
-    <!-- Игрушки -->
     <circle cx="140" cy="130" r="7" fill="#d92b3f"/>
     <circle cx="180" cy="128" r="6" fill="#e8b73a"/>
     <circle cx="115" cy="190" r="8" fill="#818cf8"/>
@@ -770,8 +751,6 @@
     <circle cx="160" cy="368" r="8" fill="#e8b73a"/>
     <circle cx="95" cy="372" r="7" fill="#e8b73a"/>
     <circle cx="232" cy="370" r="7" fill="#f43f5e"/>
-
-    <!-- Мигающие огоньки -->
     <circle cx="160" cy="140" r="3" fill="#fff3b0" class="tree-light tl1"/>
     <circle cx="120" cy="205" r="3" fill="#fff3b0" class="tree-light tl2"/>
     <circle cx="200" cy="210" r="3" fill="#fff3b0" class="tree-light tl3"/>
@@ -783,10 +762,6 @@
     <circle cx="245" cy="358" r="3" fill="#fff3b0" class="tree-light tl3"/>
     <circle cx="120" cy="378" r="3" fill="#fff3b0" class="tree-light tl1"/>
     <circle cx="200" cy="380" r="3" fill="#fff3b0" class="tree-light tl2"/>
-
-    <!-- ПОДАРКИ (у низа ёлки, рандомно разложены) -->
-    <!-- Задний ряд (высокие) -->
-    <!-- Большой красный с наклоном -->
     <g transform="translate(15, 432) rotate(-4 55 40)">
       <rect x="0" y="0" width="76" height="62" fill="#d92b3f" rx="5"/>
       <rect x="35" y="0" width="8" height="62" fill="#e8b73a"/>
@@ -794,8 +769,6 @@
       <path d="M35,0 Q28,-15 32,-19 Q40,-15 40,0 Z" fill="#e8b73a"/>
       <path d="M43,0 Q50,-15 46,-19 Q38,-15 38,0 Z" fill="#e8b73a"/>
     </g>
-
-    <!-- Золотой средний -->
     <g transform="translate(105, 445) rotate(3 28 22)">
       <rect x="0" y="0" width="58" height="46" fill="#e8b73a" rx="4"/>
       <rect x="26" y="0" width="6" height="46" fill="#d92b3f"/>
@@ -803,51 +776,36 @@
       <path d="M26,0 Q21,-11 24,-13 Q30,-11 30,0 Z" fill="#d92b3f"/>
       <path d="M32,0 Q37,-11 34,-13 Q28,-11 28,0 Z" fill="#d92b3f"/>
     </g>
-
-    <!-- Синий маленький -->
     <g transform="translate(178, 448) rotate(-3 21 17)">
       <rect x="0" y="0" width="44" height="36" fill="#818cf8" rx="3"/>
       <rect x="20" y="0" width="5" height="36" fill="#fff"/>
       <rect x="0" y="16" width="44" height="5" fill="#fff"/>
     </g>
-
-    <!-- Зелёный средний -->
     <g transform="translate(232, 440) rotate(4 31 24)">
       <rect x="0" y="0" width="64" height="50" fill="#1a6b3c" rx="4"/>
       <rect x="29" y="0" width="6" height="50" fill="#e8b73a"/>
       <rect x="0" y="22" width="64" height="6" fill="#e8b73a"/>
     </g>
-
-    <!-- Передний ряд (поменьше, поверх) -->
-    <!-- Розовый круглый -->
     <g transform="translate(55, 480)">
       <circle cx="20" cy="18" r="18" fill="#fb7185"/>
       <rect x="17" y="0" width="6" height="36" fill="#fff"/>
       <rect x="2" y="15" width="36" height="6" fill="#fff"/>
     </g>
-
-    <!-- Фиолетовый мини с наклоном -->
     <g transform="translate(138, 490) rotate(5 19 15)">
       <rect x="0" y="0" width="40" height="32" fill="#a855f7" rx="3"/>
       <rect x="18" y="0" width="4" height="32" fill="#e8b73a"/>
       <rect x="0" y="14" width="40" height="4" fill="#e8b73a"/>
     </g>
-
-    <!-- Бирюзовый мини -->
     <g transform="translate(210, 486) rotate(-5 18 14)">
       <rect x="0" y="0" width="38" height="30" fill="#14b8a6" rx="3"/>
       <rect x="17" y="0" width="4" height="30" fill="#fff"/>
       <rect x="0" y="13" width="38" height="4" fill="#fff"/>
     </g>
-
-    <!-- Жёлтый кроха -->
     <g transform="translate(95, 505) rotate(-3 16 12)">
       <rect x="0" y="0" width="34" height="26" fill="#fbbf24" rx="3"/>
       <rect x="15" y="0" width="4" height="26" fill="#d92b3f"/>
       <rect x="0" y="11" width="34" height="4" fill="#d92b3f"/>
     </g>
-
-    <!-- Красный кроха на переднем плане -->
     <g transform="translate(178, 512) rotate(6 15 12)">
       <rect x="0" y="0" width="32" height="24" fill="#f43f5e" rx="3"/>
       <rect x="14" y="0" width="4" height="24" fill="#fff"/>
@@ -856,9 +814,7 @@
   </svg>
 </div>
 
-<!-- ============ СНЕГОВИКИ СПРАВА ============ -->
 <div class="snowmen-scene" aria-hidden="true">
-  <!-- Большой снеговик с цилиндром -->
   <svg class="snowman1" viewBox="0 0 170 380" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id="smGrad1" cx="40%" cy="35%" r="70%">
@@ -870,46 +826,33 @@
         <stop offset="100%" stop-color="#cfdceb"/>
       </radialGradient>
     </defs>
-    <!-- Тень -->
     <ellipse cx="85" cy="365" rx="72" ry="12" fill="rgba(0,0,0,.35)"/>
-    <!-- Нижний шар -->
     <circle cx="85" cy="308" r="56" fill="url(#smGrad1)"/>
     <ellipse cx="85" cy="308" rx="56" ry="12" fill="rgba(0,0,0,.06)"/>
-    <!-- Средний шар -->
     <circle cx="85" cy="222" r="44" fill="url(#smGrad2)"/>
-    <!-- Голова -->
     <circle cx="85" cy="158" r="34" fill="url(#smGrad1)"/>
-    <!-- Цилиндр -->
     <rect x="58" y="102" width="54" height="48" fill="#1a1a2e" rx="3"/>
     <rect x="43" y="145" width="84" height="10" fill="#1a1a2e"/>
     <rect x="58" y="132" width="54" height="10" fill="#d92b3f"/>
-    <!-- Глаза -->
     <circle cx="73" cy="150" r="4.5" fill="#000"/>
     <circle cx="97" cy="150" r="4.5" fill="#000"/>
     <circle cx="72" cy="148.5" r="1.7" fill="#fff"/>
     <circle cx="96" cy="148.5" r="1.7" fill="#fff"/>
-    <!-- Нос-морковка -->
     <polygon points="85,160 103,164 85,169" fill="#ff7f00"/>
     <polygon points="85,160 103,164 85,162" fill="#ffa040"/>
-    <!-- Рот -->
     <circle cx="75" cy="178" r="2.5" fill="#000"/>
     <circle cx="85" cy="182" r="2.5" fill="#000"/>
     <circle cx="95" cy="178" r="2.5" fill="#000"/>
-    <!-- Шарф -->
     <path d="M45,192 Q85,204 125,192 L125,208 Q85,220 45,208 Z" fill="#d92b3f"/>
     <rect x="98" y="205" width="22" height="42" fill="#d92b3f" transform="rotate(14 108 226)"/>
     <rect x="98" y="215" width="22" height="6" fill="#e8b73a" transform="rotate(14 108 226)"/>
     <rect x="98" y="231" width="22" height="6" fill="#e8b73a" transform="rotate(14 108 226)"/>
-    <!-- Пуговицы -->
     <circle cx="85" cy="240" r="4.5" fill="#1a1a2e"/>
     <circle cx="85" cy="265" r="4.5" fill="#1a1a2e"/>
     <circle cx="85" cy="290" r="4.5" fill="#1a1a2e"/>
-    <!-- Руки-ветки -->
     <path d="M42,222 L12,200 M12,200 L5,212 M12,200 L18,208" stroke="#5d4037" stroke-width="3.5" fill="none" stroke-linecap="round"/>
     <path d="M128,222 L158,200 M158,200 L165,212 M158,200 L152,208" stroke="#5d4037" stroke-width="3.5" fill="none" stroke-linecap="round"/>
   </svg>
-
-  <!-- Маленький снеговик в шапке-бини -->
   <svg class="snowman2" viewBox="0 0 140 280" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id="smGrad3" cx="40%" cy="35%" r="70%">
@@ -918,42 +861,31 @@
       </radialGradient>
     </defs>
     <ellipse cx="70" cy="266" rx="56" ry="10" fill="rgba(0,0,0,.35)"/>
-    <!-- Нижний шар -->
     <circle cx="70" cy="220" r="46" fill="url(#smGrad3)"/>
-    <!-- Голова -->
     <circle cx="70" cy="152" r="36" fill="url(#smGrad1)"/>
-    <!-- Шапка-бини -->
     <path d="M32,132 Q70,88 108,132 Q108,146 32,146 Z" fill="#1a6b3c"/>
     <circle cx="70" cy="96" r="9" fill="#fff"/>
     <rect x="30" y="128" width="80" height="18" fill="#fff" rx="7"/>
     <path d="M30,137 Q70,132 110,137" stroke="#c9d5e2" stroke-width="1" fill="none" opacity=".6"/>
-    <!-- Глаза -->
     <circle cx="57" cy="148" r="3.5" fill="#000"/>
     <circle cx="83" cy="148" r="3.5" fill="#000"/>
     <circle cx="56" cy="147" r="1.3" fill="#fff"/>
     <circle cx="82" cy="147" r="1.3" fill="#fff"/>
-    <!-- Морковка -->
     <polygon points="70,156 86,160 70,164" fill="#ff7f00"/>
-    <!-- Улыбка -->
     <path d="M57,172 Q70,183 83,172" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <!-- Шарф -->
     <path d="M34,186 Q70,198 106,186 L106,202 Q70,214 34,202 Z" fill="#14b8a6"/>
     <rect x="86" y="198" width="18" height="34" fill="#14b8a6"/>
     <rect x="86" y="204" width="18" height="6" fill="#fff"/>
     <rect x="86" y="218" width="18" height="6" fill="#fff"/>
-    <!-- Пуговицы -->
     <circle cx="70" cy="234" r="3.5" fill="#1a1a2e"/>
     <circle cx="70" cy="256" r="3.5" fill="#1a1a2e"/>
-    <!-- Руки-ветки -->
     <path d="M24,215 L2,198 M2,198 L-3,208 M2,198 L8,204" stroke="#5d4037" stroke-width="3" fill="none" stroke-linecap="round"/>
     <path d="M116,215 L138,198 M138,198 L143,208 M138,198 L132,204" stroke="#5d4037" stroke-width="3" fill="none" stroke-linecap="round"/>
   </svg>
 </div>
 
-<!-- Фоновый снег — за окнами -->
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-<!-- ============ ДЕД МОРОЗ НА САНЯХ ============ -->
 <div class="santa-fly" aria-hidden="true">
   <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
     <g>
@@ -996,7 +928,6 @@
   </svg>
 </div>
 
-<!-- Гирлянда на всю ширину -->
 <div class="garland" aria-hidden="true">
   <div class="garland-wire"></div>
   <div class="lights">
@@ -1202,7 +1133,6 @@
   messagingSenderId: "922526273352",
   appId: "1:922526273352:web:0bb2c4e8fa02ee89342d7d"
 };
-
   const CONFIGURED = !!(firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('ВАШ_')
     && firebaseConfig.databaseURL && !firebaseConfig.databaseURL.includes('ваш-проект'));
 
@@ -1319,7 +1249,7 @@
 
   /* ============================================================
      СНЕГ НА ВЕРХУШКАХ ОКОН
-     v4: disturb-кулдаун + spent-частицы + медленная диффузия
+     v5: разлёт веером + сплэш-частицы при смахивании
      ============================================================ */
   let snowCapCanvas, snowCapCtx;
   const snowZones = new Map();
@@ -1430,7 +1360,8 @@
       outTime: 0,
       floorOffset: 0.5 + Math.random() * 1.8,
       swipeAge: 0,
-      spent: false
+      spent: false,
+      splash: false
     };
   }
 
@@ -1643,7 +1574,6 @@
 
       let segs = zone.segments;
 
-      // Медленная диффузия (было 3%, теперь 1.5% — «проплешины» держатся дольше)
       if(segs && segs.length > 1){
         const next = new Float32Array(segs.length);
         for(let i = 0; i < segs.length; i++){
@@ -1655,7 +1585,6 @@
         segs = next;
       }
 
-      // Затухание disturb-таймеров
       if(zone.disturb){
         for(let i = 0; i < zone.disturb.length; i++){
           zone.disturb[i] = Math.max(0, zone.disturb[i] - 0.016);
@@ -1691,10 +1620,9 @@
               p.rotSpeed = 0;
               p.state = 'settled';
 
-              // Депозит с учётом spent и disturb
-              if(segIdx >= 0 && segIdx < segs.length){
+              if(segIdx >= 0 && segIdx < segs.length && !p.splash){
                 const disturb = zone.disturb ? zone.disturb[segIdx] : 0;
-                const depositMul = p.spent ? 0.15 : 1.0;      // смахнутые почти не осаживаются
+                const depositMul = p.spent ? 0.15 : 1.0;
                 const disturbMul = disturb > 0.01 ? Math.max(0.02, 1 - disturb / 2) : 1.0;
                 segs[segIdx] = Math.min(8, segs[segIdx] + p.r * 1.5 * widthScale * depositMul * disturbMul);
               }
@@ -1720,7 +1648,7 @@
           if(p.x < 0){ p.x = 0; p.vx = Math.abs(p.vx) * 0.5; }
           if(p.x > width){ p.x = width; p.vx = -Math.abs(p.vx) * 0.5; }
 
-          if(p.state === 'swiped' && p.swipeAge > 1.5){
+          if(p.state === 'swiped' && p.swipeAge > (p.splash ? 0.7 : 1.5)){
             particles.splice(i, 1);
             continue;
           }
@@ -1750,7 +1678,7 @@
     requestAnimationFrame(animateSnowCap);
   }
 
-  /* ---------- СМАХИВАНИЕ (с эффектом «разгребания») ---------- */
+  /* ---------- СМАХИВАНИЕ (разлёт веером + сплэш) ---------- */
   let brushLastX = null, brushLastY = null;
   let brushThrottle = 0;
 
@@ -1774,6 +1702,8 @@
 
     if(speed < 1.2) return;
 
+    const moveAngle = Math.atan2(dy, dx);
+
     for(const [key, zone] of snowZones){
       const el = zone.el;
       if(!el || !document.body.contains(el)) continue;
@@ -1783,12 +1713,12 @@
       if(my < zone.bandTopScreen - 3 || my > rect.top + 6) continue;
       if(mx < rect.left - 6 || mx > rect.right + 6) continue;
 
-      const brushRadius = 24;
+      const brushRadius = 26;
       const width = rect.width;
       const br = zone.borderRadius || 14;
       const segWidth = zone.segWidth || 8;
 
-      // 1. Уменьшаем сегменты + ставим кулдаун на «возвращение»
+      // 1. Уменьшаем сегменты + кулдаун
       const segs = zone.segments;
       if(segs && segs.length > 0){
         for(let i = 0; i < segs.length; i++){
@@ -1798,13 +1728,13 @@
             const strength = 1 - dist / brushRadius;
             segs[i] = Math.max(0, segs[i] * (1 - strength * 0.85));
             if(zone.disturb && i < zone.disturb.length){
-              zone.disturb[i] = Math.max(zone.disturb[i], 2.2); // ~2.2 сек кулдаун
+              zone.disturb[i] = Math.max(zone.disturb[i], 2.2);
             }
           }
         }
       }
 
-      // 2. Разлетающиеся частицы + пометка spent
+      // 2. РАЗЛЁТ частиц веером во все стороны
       for(const p of zone.particles){
         const px = rect.left + p.x;
         const py = rect.top + p.y;
@@ -1814,21 +1744,77 @@
 
         if(dist < brushRadius){
           const strength = 1 - dist / brushRadius;
-          const dirX = distX >= 0 ? 1 : -1;
-          p.vx += dirX * strength * (0.65 + speed * 0.055);
-          p.vy += -strength * 0.22;
+
+          // Направление от курсора — радиально наружу
+          let dirX, dirY;
+          if(dist > 2){
+            dirX = distX / dist;
+            dirY = distY / dist;
+          } else {
+            // Если частица прямо под курсором — случайное направление
+            const a = Math.random() * Math.PI * 2;
+            dirX = Math.cos(a);
+            dirY = Math.sin(a);
+          }
+
+          // Импульс: пропорционален силе + скорости + веер ±65° от радиального направления
+          const baseImpulse = strength * (1.3 + speed * 0.09);
+          const fanAngle = Math.atan2(dirY, dirX) + (Math.random() - 0.5) * Math.PI * 0.75;
+          const impulse = baseImpulse * (0.75 + Math.random() * 0.5);
+
+          p.vx += Math.cos(fanAngle) * impulse;
+          p.vy += Math.sin(fanAngle) * impulse - strength * 0.3;
+          // Случайное покачивание
+          p.vx += (Math.random() - 0.5) * 0.8;
+          p.vy += (Math.random() - 0.5) * 0.8;
+
           if(p.state === 'settled'){
             p.state = 'swiped';
             p.outTime = 0;
             p.swipeAge = 0;
           }
-          p.spent = true;   // при падении почти не добавит снега
-          p.rotSpeed = (Math.random() - 0.5) * 0.08;
+          p.spent = true;
+          p.rotSpeed = (Math.random() - 0.5) * 0.18;
           p.outTime = 0;
         }
       }
 
-      // 3. «Оживляем» осевшие частицы, оказавшиеся выше нового ковра
+      // 3. СПЛЭШ — рождаем новые частицы, которые сразу разлетаются
+      if(speed > 5){
+        const maxSplash = Math.min(4, Math.floor(speed / 6));
+        const currentTotal = zone.particles.length;
+        const hardLimit = computeMaxParticles(width) + 50;
+
+        for(let s = 0; s < maxSplash && currentTotal + s < hardLimit; s++){
+          const flake = makeSnowFlake(width, zone.bandTopLocal);
+
+          // Позиция рядом с курсором
+          const angle = Math.random() * Math.PI * 2;
+          const r = 3 + Math.random() * 10;
+          flake.x = (mx - rect.left) + Math.cos(angle) * r;
+          flake.y = (my - rect.top) + Math.sin(angle) * r;
+
+          // Направление разлёта — веер от направления движения ±135°
+          const spreadAngle = moveAngle + (Math.random() - 0.5) * Math.PI * 1.5;
+          const impulse = 1.6 + Math.random() * 2.2;
+
+          flake.vx = Math.cos(spreadAngle) * impulse;
+          flake.vy = Math.sin(spreadAngle) * impulse - 0.4;
+          flake.state = 'swiped';
+          flake.spent = true;
+          flake.swipeAge = 0;
+          flake.outTime = 0;
+          flake.splash = true;
+          flake.r = 0.7 + Math.random() * 1.0;
+          flake.color = '#ffffff';
+          flake.alpha = 0.7 + Math.random() * 0.3;
+          flake.rotSpeed = (Math.random() - 0.5) * 0.25;
+
+          zone.particles.push(flake);
+        }
+      }
+
+      // 4. «Оживляем» осевшие частицы выше нового ковра
       if(segs && segs.length > 0){
         for(const p of zone.particles){
           if(p.state !== 'settled') continue;
