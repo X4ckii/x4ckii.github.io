@@ -848,9 +848,6 @@
 (function(){
   'use strict';
 
-  /* ============================================================
-     ⚠️  ВАЖНО: ВСТАВЬТЕ СЮДА СВОЙ firebaseConfig
-     ============================================================ */
   const firebaseConfig = {
     apiKey: "AIzaSyARkAnK5MNCT9aMRsHkhX6ThNsG5fOBQok",
   authDomain: "wishlist-2e598.firebaseapp.com",
@@ -860,7 +857,6 @@
   messagingSenderId: "922526273352",
   appId: "1:922526273352:web:0bb2c4e8fa02ee89342d7d"
 };
-  /* ============================================================ */
 
   const CONFIGURED = !!(firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('ВАШ_')
     && firebaseConfig.databaseURL && !firebaseConfig.databaseURL.includes('ваш-проект'));
@@ -872,7 +868,6 @@
       db = firebase.database();
     } catch(e) { console.error('Firebase init error:', e); }
   } else {
-    console.warn('⚠️ Firebase не настроен.');
     document.getElementById('setupBanner').style.display = 'block';
   }
   const useFirebase = !!(db && CONFIGURED);
@@ -944,11 +939,13 @@
 
   /* ============================================================
      СНЕГ НА ВЕРХУШКАХ ОКОН — оверлейный canvas
-     Снег "садится" на верхний край каждого окна, как соль на
-     тарелке. При движении курсора в его зоне — разлетается.
+     - формы: 5-, 6-, 7-конечные звёзды
+     - физика: падение под гравитацией, оседание, смахивание
+     - снежный ковёр при плотном накоплении
+     - полоса снега не накладывается на другие окна
      ============================================================ */
   let snowCapCanvas, snowCapCtx;
-  const snowZones = new Map(); // key -> { el, width, particles[], spawnTimer }
+  const snowZones = new Map();
 
   function initSnowCapCanvas(){
     snowCapCanvas = document.createElement('canvas');
@@ -959,6 +956,7 @@
     resizeSnowCapCanvas();
     window.addEventListener('resize', resizeSnowCapCanvas);
     requestAnimationFrame(animateSnowCap);
+    setInterval(spawnSnow, 140);
   }
 
   function resizeSnowCapCanvas(){
@@ -971,191 +969,327 @@
     snowCapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function makeSnowFlake(width){
-    // Размер: 60% мелкие "соляные" крупинки, 30% средние, 10% крупные
+  function computeMaxParticles(width){
+    return Math.min(220, Math.max(40, Math.floor(width / 2)));
+  }
+
+  function drawStarPath(ctx, cx, cy, points, outerR, innerR, rot) {
+    ctx.beginPath();
+    for (let i = 0; i < points * 2; i++) {
+      const angle = (i * Math.PI) / points - Math.PI / 2 + rot;
+      const r = i % 2 === 0 ? outerR : innerR;
+      const x = cx + Math.cos(angle) * r;
+      const y = cy + Math.sin(angle) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function makeSnowFlake(width, bandTopLocal) {
+    // Размер: 55% мелкие, 30% средние, 15% крупные
     const sizeRoll = Math.random();
     let r;
-    if(sizeRoll < 0.6) r = 0.4 + Math.random() * 0.6;         // 0.4–1.0 px
-    else if(sizeRoll < 0.9) r = 1.0 + Math.random() * 0.7;    // 1.0–1.7 px
-    else r = 1.7 + Math.random() * 0.7;                       // 1.7–2.4 px
+    if (sizeRoll < 0.55) r = 0.5 + Math.random() * 0.7;
+    else if (sizeRoll < 0.85) r = 1.2 + Math.random() * 0.8;
+    else r = 2.0 + Math.random() * 0.8;
 
-    // Форма: круглая, шестиугольник, снежинка-звёздочка
+    // Форма: 5-, 6-, 7-конечные звёзды
     const shapeRoll = Math.random();
-    let shape;
-    if(shapeRoll < 0.65) shape = 'circle';
-    else if(shapeRoll < 0.87) shape = 'hex';
-    else shape = 'star';
-
-    // Высота: больше крупинок у самой кромки, меньше — выше
-    const hRoll = Math.random();
-    let y;
-    if(hRoll < 0.62) y = -(1 + Math.random() * 4);            // 1–5 px выше
-    else if(hRoll < 0.88) y = -(5 + Math.random() * 5);       // 5–10 px выше
-    else y = -(10 + Math.random() * 6);                       // 10–16 px выше
+    let points, innerRatio;
+    if (shapeRoll < 0.34) { points = 5; innerRatio = 0.42; }
+    else if (shapeRoll < 0.67) { points = 6; innerRatio = 0.38; }
+    else { points = 7; innerRatio = 0.50; }
 
     // Цвет: слегка разные оттенки белого
     const colorRoll = Math.random();
     let color;
-    if(colorRoll < 0.6) color = '#ffffff';
-    else if(colorRoll < 0.85) color = '#f8fbff';
-    else color = '#eaf3ff';
+    if (colorRoll < 0.5) color = '#ffffff';
+    else if (colorRoll < 0.8) color = '#f0f6ff';
+    else color = '#dde9ff';
 
-    // Отступ от краёв (чтобы снег не висел над закруглёнными углами)
-    const margin = Math.min(18, width * 0.15);
+    const margin = Math.min(15, width * 0.12);
     const usable = Math.max(1, width - margin * 2);
 
     return {
       x: margin + Math.random() * usable,
-      y,
-      vx: 0,
-      vy: 0,
+      y: bandTopLocal + Math.random() * 3, // появляется у верхней границы полосы
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: 0.08 + Math.random() * 0.15,
       r,
       alpha: 0.55 + Math.random() * 0.45,
-      shape,
+      points,
+      innerRatio,
       color,
-      rot: Math.random() * Math.PI * 2
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.05,
+      state: 'falling', // falling | settled | swiped
+      outTime: 0,
+      floorOffset: 0.5 + Math.random() * 1.8,
+      swipeAge: 0
     };
   }
 
-  function registerSnowZone(el, key){
-    if(!el) return;
+  function computeBandFor(el, key) {
+    const rect = el.getBoundingClientRect();
+    let bandTopScreen = rect.top - 25;
+
+    for (const [otherKey, otherZone] of snowZones) {
+      if (otherKey === key) continue;
+      const otherEl = otherZone.el;
+      if (!otherEl || !document.body.contains(otherEl)) continue;
+      const otherRect = otherEl.getBoundingClientRect();
+      if (otherRect.width === 0) continue;
+
+      const horizOverlap = !(otherRect.right < rect.left - 5 || otherRect.left > rect.right + 5);
+      if (!horizOverlap) continue;
+
+      if (otherRect.bottom > bandTopScreen && otherRect.bottom < rect.top + 1) {
+        bandTopScreen = Math.max(bandTopScreen, otherRect.bottom + 3);
+      }
+    }
+
+    return {
+      bandTopScreen,
+      bandTopLocal: bandTopScreen - rect.top
+    };
+  }
+
+  function updateZoneBand(zone, key) {
+    if (!zone.el || !document.body.contains(zone.el)) return;
+    const b = computeBandFor(zone.el, key);
+    zone.bandTopScreen = b.bandTopScreen;
+    zone.bandTopLocal = b.bandTopLocal;
+  }
+
+  function updateAllBands() {
+    for (const [key, zone] of snowZones) {
+      updateZoneBand(zone, key);
+    }
+  }
+
+  function registerSnowZone(el, key) {
+    if (!el) return;
     const existing = snowZones.get(key);
 
-    if(existing){
-      if(existing.el === el) return;
-      // Элемент перерисовался: переносим частицы, слегка сжимая по ширине
+    if (existing) {
+      if (existing.el === el) return;
+      const oldRect = existing.el.getBoundingClientRect();
       const newRect = el.getBoundingClientRect();
-      if(newRect.width > 0 && existing.width > 0){
-        const ratio = newRect.width / existing.width;
-        for(const p of existing.particles){ p.x *= ratio; }
-        existing.width = newRect.width;
+      if (oldRect.width > 0 && newRect.width > 0) {
+        const ratio = newRect.width / oldRect.width;
+        for (const p of existing.particles) {
+          p.x *= ratio;
+        }
       }
       existing.el = el;
+      existing.width = newRect.width;
+      updateZoneBand(existing, key);
       return;
     }
 
     const rect = el.getBoundingClientRect();
-    if(rect.width < 20) return; // слишком узко — пропускаем
+    if (rect.width < 20) return;
 
+    const band = computeBandFor(el, key);
     const zone = {
       el,
       width: rect.width,
       particles: [],
-      spawnTimer: null
+      settledCount: 0,
+      carpetHeight: 0,
+      bandTopLocal: band.bandTopLocal,
+      bandTopScreen: band.bandTopScreen,
+      lastBandUpdate: 0
     };
     snowZones.set(key, zone);
 
-    // Несколько стартовых крупинок, чтобы не ждать
-    const initialTarget = Math.min(55, Math.max(10, Math.floor(rect.width / 7)));
-    for(let i = 0; i < Math.min(3, initialTarget); i++){
-      zone.particles.push(makeSnowFlake(rect.width));
+    // Стартовые крупинки
+    const target = computeMaxParticles(rect.width);
+    for (let i = 0; i < Math.min(8, target); i++) {
+      zone.particles.push(makeSnowFlake(rect.width, zone.bandTopLocal));
     }
-
-    // Постепенно досыпаем снег
-    zone.spawnTimer = setInterval(() => {
-      const cur = zone.el;
-      if(!cur || !document.body.contains(cur)){
-        clearInterval(zone.spawnTimer);
-        snowZones.delete(key);
-        return;
-      }
-      const r = cur.getBoundingClientRect();
-      if(r.width < 20) return;
-
-      const target = Math.min(55, Math.max(10, Math.floor(r.width / 7)));
-      if(zone.particles.length < target){
-        const n = 1 + Math.floor(Math.random() * 2);
-        for(let i = 0; i < n && zone.particles.length < target; i++){
-          zone.particles.push(makeSnowFlake(r.width));
-        }
-      }
-    }, 150);
   }
 
-  function drawFlake(ctx, p, sx, sy){
-    ctx.save();
-    ctx.globalAlpha = p.alpha;
-    ctx.fillStyle = p.color;
-    ctx.translate(sx, sy);
-    ctx.rotate(p.rot);
+  function spawnSnow() {
+    const now = performance.now();
+    for (const [key, zone] of snowZones) {
+      if (!zone.el || !document.body.contains(zone.el)) continue;
+      const rect = zone.el.getBoundingClientRect();
+      if (rect.width < 20) continue;
 
-    if(p.shape === 'circle'){
-      ctx.beginPath();
-      ctx.arc(0, 0, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    } else if(p.shape === 'hex'){
-      ctx.beginPath();
-      for(let j = 0; j < 6; j++){
-        const a = j * Math.PI / 3;
-        const x = Math.cos(a) * p.r;
-        const y = Math.sin(a) * p.r;
-        j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      const target = computeMaxParticles(rect.width);
+      if (zone.particles.length < target) {
+        const n = 1 + Math.floor(Math.random() * 2);
+        for (let i = 0; i < n && zone.particles.length < target; i++) {
+          zone.particles.push(makeSnowFlake(rect.width, zone.bandTopLocal));
+        }
       }
-      ctx.closePath();
-      ctx.fill();
-    } else {
-      // 6-конечная звёздочка
-      ctx.beginPath();
-      for(let j = 0; j < 12; j++){
-        const a = j * Math.PI / 6;
-        const rad = j % 2 === 0 ? p.r : p.r * 0.35;
-        const x = Math.cos(a) * rad;
-        const y = Math.sin(a) * rad;
-        j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fill();
     }
+  }
+
+  function drawCarpet(ctx, rect, height, time) {
+    if (height < 1.5) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(rect.left, rect.top);
+
+    const step = 3;
+    const startX = rect.left;
+    const endX = rect.right;
+
+    for (let x = startX; x <= endX; x += step) {
+      const localX = x - startX;
+      const wave = Math.sin(localX * 0.09 + time * 0.0008) * 1.3 + Math.sin(localX * 0.28) * 0.6;
+      ctx.lineTo(x, rect.top - height + wave);
+    }
+
+    ctx.lineTo(endX, rect.top);
+    ctx.closePath();
+
+    const grad = ctx.createLinearGradient(0, rect.top - height - 2, 0, rect.top + 1);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+    grad.addColorStop(0.6, 'rgba(240, 247, 255, 0.9)');
+    grad.addColorStop(1, 'rgba(220, 232, 250, 0.75)');
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Мягкий верхний край
+    const topGrad = ctx.createLinearGradient(0, rect.top - height - 2, 0, rect.top - height + 1);
+    topGrad.addColorStop(0, 'rgba(255,255,255,0)');
+    topGrad.addColorStop(1, 'rgba(255,255,255,0.9)');
+    ctx.fillStyle = topGrad;
+    ctx.fillRect(rect.left, rect.top - height - 2, rect.width, 3);
+
     ctx.restore();
   }
 
-  function animateSnowCap(){
+  function animateSnowCap() {
     const c = snowCapCtx;
     const W = window.innerWidth, H = window.innerHeight;
     c.clearRect(0, 0, W, H);
 
-    if(snowZones.size > 0){
-      for(const [key, zone] of snowZones){
-        const el = zone.el;
-        if(!el || !document.body.contains(el)) continue;
+    const now = performance.now();
 
-        const rect = el.getBoundingClientRect();
-        if(rect.width === 0 || rect.height === 0) continue;
-        if(rect.bottom < -20 || rect.top > H + 20) continue;
+    for (const [key, zone] of snowZones) {
+      const el = zone.el;
+      if (!el || !document.body.contains(el)) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      if (rect.bottom < -30 || rect.top > H + 30) continue;
 
-        const particles = zone.particles;
+      // Периодически пересчитываем полосу
+      if (now - zone.lastBandUpdate > 500) {
+        updateZoneBand(zone, key);
+        zone.lastBandUpdate = now;
+      }
 
-        for(let i = particles.length - 1; i >= 0; i--){
-          const p = particles[i];
-          const moving = p.vx !== 0 || p.vy !== 0;
+      const particles = zone.particles;
+      const bandTop = zone.bandTopLocal;
 
-          if(moving){
-            // Физика
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vx *= 0.88;
-            p.vy *= 0.88;
-            p.vy += 0.18;             // гравитация тянет вниз
-            p.rot += p.vx * 0.05;     // лёгкое вращение в полёте
+      // Подсчёт осевших → высота ковра
+      let settled = 0;
+      for (const p of particles) {
+        if (p.state === 'settled') settled++;
+      }
+      zone.settledCount = settled;
+      // Ограничиваем высоту ковра полосой (не вылезаем выше bandTop + 3)
+      const maxCarpet = Math.max(0, -bandTop - 4);
+      zone.carpetHeight = Math.min(maxCarpet, Math.min(11, settled * 0.05));
 
-            if(Math.abs(p.vx) < 0.02 && Math.abs(p.vy) < 0.02){
-              p.vx = 0; p.vy = 0;
+      // Снежный ковёр
+      if (zone.carpetHeight > 1.5) {
+        drawCarpet(c, rect, zone.carpetHeight, now);
+      }
+
+      // Частицы
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+
+        if (p.state === 'falling' || p.state === 'swiped') {
+          // Физика
+          p.vy += 0.11;         // гравитация
+          p.vx *= 0.985;        // лёгкое сопротивление воздуха
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.rotSpeed + p.vx * 0.008;
+
+          if (p.state === 'swiped') {
+            p.swipeAge += 0.016;
+          }
+
+          // Пол (верх элемента или ковёр)
+          const floorY = -(zone.carpetHeight + p.floorOffset);
+          if (p.y >= floorY) {
+            p.y = floorY;
+            p.vy = 0;
+            p.vx *= 0.35;
+            if (Math.abs(p.vx) < 0.05) {
+              p.vx = 0;
+              p.rotSpeed = 0;
+              p.state = 'settled';
+            } else {
+              // Небольшое скольжение по полу
             }
+          }
 
-            // Убираем, если вылетел за пределы зоны
-            if(p.x < 0 || p.x > rect.width || p.y > 4){
+          // Отскок от «потолка» (bandTop) — не вылетаем за полосу
+          if (p.y < bandTop + 1) {
+            p.y = bandTop + 1;
+            if (p.vy < 0) p.vy = -p.vy * 0.25;
+            p.vx *= 0.6;
+          }
+
+          // Слишком долго вне полосы (улетела вверх) — удаляем
+          if (p.y < bandTop - 3) {
+            p.outTime += 0.016;
+            if (p.outTime > 1.5) {
+              particles.splice(i, 1);
+              continue;
+            }
+          } else {
+            p.outTime = 0;
+          }
+
+          // Горизонтальные границы
+          if (p.x < 0) { p.x = 0; p.vx = Math.abs(p.vx) * 0.5; }
+          if (p.x > rect.width) { p.x = rect.width; p.vx = -Math.abs(p.vx) * 0.5; }
+
+          // Зависание в смахивании слишком долго — принудительно оседаем
+          if (p.state === 'swiped' && p.swipeAge > 4) {
+            if (p.y >= bandTop - 3) {
+              p.state = 'settled';
+              p.vx = 0; p.vy = 0;
+            } else {
               particles.splice(i, 1);
               continue;
             }
           }
-
-          const sx = rect.left + p.x;
-          const sy = rect.top + p.y;
-          drawFlake(c, p, sx, sy);
+        } else if (p.state === 'settled') {
+          // Если ковёр вырос — сдвигаем частицу вверх (чтобы не проваливалась)
+          const minY = -(zone.carpetHeight + p.floorOffset);
+          if (p.y > minY) {
+            p.y = minY;
+          }
         }
+
+        // Клип: не рисуем частицы, вылетевшие за пределы полосы
+        if (p.y < bandTop - 2) continue;
+
+        // Клип: не рисуем осевшие частицы, «занесённые» ковром
+        if (p.state === 'settled' && p.y > -zone.carpetHeight + 0.5) continue;
+
+        const screenX = rect.left + p.x;
+        const screenY = rect.top + p.y;
+
+        c.globalAlpha = p.alpha;
+        c.fillStyle = p.color;
+        drawStarPath(c, screenX, screenY, p.points, p.r, p.r * p.innerRatio, p.rot);
+        c.fill();
       }
     }
 
+    c.globalAlpha = 1;
     requestAnimationFrame(animateSnowCap);
   }
 
@@ -1164,14 +1298,13 @@
   let brushThrottle = 0;
 
   document.addEventListener('pointermove', (e) => {
-    // Если курсор над открытым диалогом — не смахиваем
     if(e.target && typeof e.target.closest === 'function' && e.target.closest('dialog')){
       brushLastX = null; brushLastY = null;
       return;
     }
 
     const now = performance.now();
-    if(now - brushThrottle < 16) return; // ~60 Гц максимум
+    if(now - brushThrottle < 16) return;
     brushThrottle = now;
 
     const mx = e.clientX, my = e.clientY;
@@ -1185,7 +1318,7 @@
     const speed = Math.hypot(dx, dy);
     brushLastX = mx; brushLastY = my;
 
-    if(speed < 1.2) return; // слишком медленно — не смахиваем
+    if(speed < 1.2) return;
 
     for(const [key, zone] of snowZones){
       const el = zone.el;
@@ -1193,8 +1326,8 @@
       const rect = el.getBoundingClientRect();
       if(rect.width === 0) continue;
 
-      // Курсор должен быть в зоне снега: чуть выше элемента
-      if(my < rect.top - 22 || my > rect.top + 4) continue;
+      // Курсор должен быть в зоне снега: полоса + небольшой запас
+      if(my < zone.bandTopScreen - 3 || my > rect.top + 6) continue;
       if(mx < rect.left - 6 || mx > rect.right + 6) continue;
 
       const brushRadius = 22;
@@ -1210,12 +1343,18 @@
           const strength = 1 - dist / brushRadius;
           const dirX = distX >= 0 ? 1 : -1;
 
-          // Толчок в сторону — умеренный, чтобы не улетало далеко
-          p.vx += dirX * strength * (0.55 + speed * 0.045);
-          p.vy += -strength * 0.2; // лёгкий подскок вверх
+          // Горизонтальный импульс — основной
+          p.vx += dirX * strength * (0.65 + speed * 0.055);
+          // Лёгкий подскок вверх
+          p.vy += -strength * 0.22;
 
-          // Немного случайного вращения
-          p.rot += (Math.random() - 0.5) * 0.35;
+          if(p.state === 'settled'){
+            p.state = 'swiped';
+            p.outTime = 0;
+            p.swipeAge = 0;
+          }
+          p.rotSpeed = (Math.random() - 0.5) * 0.08;
+          p.outTime = 0;
         }
       }
     }
@@ -1223,6 +1362,13 @@
 
   /* ---------- регистрация зон на всех нужных окнах ---------- */
   function applySnowToAll(){
+    // Сначала убираем зоны, чьи элементы исчезли из DOM
+    for(const [key, zone] of Array.from(snowZones)){
+      if(!zone.el || !document.body.contains(zone.el)){
+        snowZones.delete(key);
+      }
+    }
+
     const addForm = document.getElementById('addForm');
     if(addForm) registerSnowZone(addForm, 'add-form');
 
@@ -1239,6 +1385,9 @@
     document.querySelectorAll('.card').forEach(card => {
       if(card.dataset.id) registerSnowZone(card, 'card-' + card.dataset.id);
     });
+
+    // Пересчитываем полосы после обновления всех зон
+    updateAllBands();
   }
 
   /* ================== СЖАТИЕ ФОТО ================== */
