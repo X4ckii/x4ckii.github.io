@@ -441,9 +441,7 @@
   footer{text-align:center;font-size:12px;color:rgba(255,255,255,.6);margin-top:44px;line-height:1.7;font-weight:500}
   footer .tree{display:inline-block;animation:hatSway 3.5s ease-in-out infinite;transform-origin:bottom center}
 
-  /* ============================================================
-     ТЁМНЫЕ КАРТОЧКИ ТОВАРОВ
-     ============================================================ */
+  /* ============ ТЁМНЫЕ КАРТОЧКИ ============ */
   .card { background: #1a2036; border-color: rgba(255,255,255,.08); }
   .card:hover { border-color: rgba(255,255,255,.18); }
   .card.from-a { border-left: 3px solid #818cf8; }
@@ -474,9 +472,7 @@
   .empty .empty-tip { color: #7a82a0; }
   .empty .empty-tip b { color: #a5b4fc; }
 
-  /* ============================================================
-     ТЁМНАЯ ФОРМА ДОБАВЛЕНИЯ
-     ============================================================ */
+  /* ============ ТЁМНАЯ ФОРМА ============ */
   .add { background: rgba(26,32,54,.94); border-color: rgba(255,255,255,.1); }
   .add input[type=text] { background: #141a2e; border-color: #2a3350; color: #e8ecf7; }
   .add input[type=text]::placeholder { color: #6b7290; }
@@ -495,60 +491,48 @@
   .add .lbl { color: #8891ac; }
   .add .hint { color: #8891ac; }
 
-  /* ============================================================
-     ПОЛНАЯ ТЁМНАЯ ТЕМА — переопределение всех белых фонов
-     ============================================================ */
+  /* ============ ТЁМНАЯ ТЕМА ВЕЗДЕ ============ */
   .sync-status { background: #1a2036; border-color: rgba(255,255,255,.1); color: #7ee8a3; }
   .sync-status.offline { color: #fbbf24; }
   .sync-status.local { color: #c084fc; }
-
   .me-chip { background: #252d4a; border-color: rgba(255,255,255,.1); color: #e8ecf7; }
   .me-chip:hover { border-color: rgba(255,255,255,.25); }
   .me-chip .me-name { color: #f5f7fc; }
   .me-chip .me-label { color: #8891ac; }
   .me-chip .switch-ico { background: #1a2036; color: #a3acc8; }
   .me-chip:hover .switch-ico { background: #141a2e; color: #e8ecf7; }
-
   .tab { background: #1a2036; border-color: rgba(255,255,255,.08); color: #a3acc8; }
   .tab:hover { color: #f5f7fc; border-color: rgba(255,255,255,.18); }
   .tab.on { background: linear-gradient(140deg,#2a2355,#1a1533); border-color: rgba(232,183,58,.6); color: #fef3c7; }
   .tab .cnt { background: #252d4a; color: #a3acc8; }
   .tab.on .cnt { background: rgba(232,183,58,.25); color: #fef3c7; }
-
   .search input { background: #1a2036; border-color: rgba(255,255,255,.1); color: #e8ecf7; }
   .search input::placeholder { color: #6b7290; }
   .search input:focus { background: #141a2e; border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
-
   .view-toggle { background: #1a2036; border-color: rgba(255,255,255,.1); }
   .view-toggle button { color: #8891ac; }
   .view-toggle button:hover { background: #252d4a; color: #e8ecf7; }
   .view-toggle button.on { background: linear-gradient(140deg,#2a2355,#1a1533); color: #fef3c7; }
-
   input[type=text] { background: #141a2e; border-color: #2a3350; color: #e8ecf7; }
   input[type=text]::placeholder { color: #6b7290; }
   input[type=text]:focus { border-color: var(--accent); background: #1a2036; box-shadow: 0 0 0 4px var(--ring); }
-
   select { background: #141a2e; border-color: #2a3350; color: #e8ecf7; }
   select:focus { background: #1a2036; border-color: var(--a2); box-shadow: 0 0 0 4px var(--a-glow); }
-
   dialog { background: #141a2e; color: #e8ecf7; }
   .dlg-inner h3 { color: #f5f7fc; }
   .field > span { color: #8891ac; }
   .field input[type=text] { background: #0f1424; border-color: #2a3350; color: #e8ecf7; }
   .field input[type=text]:focus { background: #1a2036; border-color: var(--accent); }
   .check { color: #e8ecf7; }
-
   .act { background: #252d4a; border-color: #2f3757; color: #a3acc8; }
   .act:hover { background: #2f3757; color: #f5f7fc; border-color: #3a4575; }
   .act.done-btn.on { background: #1a3d2c; border-color: #2a5a3f; color: #7ee8a3; }
   .act.danger { color: #fb9bab; border-color: #4a2030; }
   .act.danger:hover { background: #4a2030; color: #fb9bab; }
-
   .photo-btn { background: #252d4a; border-color: #2f3757; color: #e8ecf7; }
   .photo-btn:hover { background: #2f3757; border-color: #3a4575; }
   .pending-clear { background: #252d4a; border-color: #2f3757; color: #a3acc8; }
   .pending-clear:hover { background: #4a2030; color: #fb9bab; border-color: #4a2030; }
-
   .who-card { background: #1a2036; border-color: rgba(255,255,255,.08); }
   .who-card:hover { border-color: rgba(255,255,255,.2); }
   .who-card .who-name { color: #f5f7fc; }
@@ -558,7 +542,6 @@
   .who-sub { color: #8891ac; }
   .who-hint { color: #7a82a0; }
   .who-hint code { background: #252d4a; color: #a3acc8; }
-
   .links-box { background: linear-gradient(160deg,#1a2036,#141a2e); border-color: rgba(255,255,255,.08); }
   .links-title { color: #8891ac; }
   .link-row { color: #e8ecf7; }
@@ -567,7 +550,6 @@
   .link-row .copy { background: #252d4a; border-color: #2f3757; color: #a3acc8; }
   .link-row .copy:hover { background: #2f3757; color: #f5f7fc; }
   .link-row + .link-row { border-top-color: rgba(255,255,255,.06); }
-
   .pc-image { background: linear-gradient(150deg,#232c48,#1a2036); }
   .pc-title { color: #f5f7fc; }
   .pc-price { background: linear-gradient(150deg,#252d4a,#1f2742); color: #fef3c7; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
@@ -575,98 +557,31 @@
   .pc-link { background: linear-gradient(140deg,#252d4a,#1f2742); border-color: rgba(255,255,255,.08); color: #a5a8f5; }
   .pc-link:hover { background: linear-gradient(140deg,#2f3757,#252d4a); }
   .pc-host { color: #8891ac; }
-
   .photo-preview-wrap { background: #1a2036; border-color: rgba(255,255,255,.08); }
   .photo-preview { background: #232c48; border-color: rgba(255,255,255,.06); }
   .photo-preview-title { color: #f5f7fc; }
   .photo-preview-sub { color: #8891ac; }
   .photo-row input[type=text] { background: #0f1424; border-color: #2a3350; color: #e8ecf7; }
 
-  /* ============================================================
-     СНЕГ НА ОКНАХ
-     ============================================================ */
-  .snow-layer{
-    position:absolute;
-    top:0;left:0;right:0;
-    height:40px;
-    pointer-events:none;
-    z-index:10;
-    border-top-left-radius:inherit;
-    border-top-right-radius:inherit;
-    overflow:hidden;
-    transition:opacity .3s ease;
-  }
-
-  /* ============================================================
-     ЛЮБОВНОЕ ОКОШКО
-     ============================================================ */
+  /* ============ ЛЮБОВНОЕ ОКОШКО ============ */
   .love-dialog{
-    border:none;
-    border-radius:26px;
-    padding:0;
-    max-width:390px;
+    border:none;border-radius:26px;padding:0;max-width:390px;
     background:linear-gradient(150deg, #4a1d3f 0%, #6b2456 50%, #4a1d3f 100%);
     box-shadow:0 40px 80px -24px rgba(180,40,110,.7), 0 0 0 1px rgba(255,130,190,.35), inset 0 1px 0 rgba(255,255,255,.12);
-    overflow:hidden;
-    color:#fff;
+    overflow:hidden;color:#fff;
     animation:dlgIn .28s cubic-bezier(.34,1.3,.64,1);
   }
-  .love-inner{
-    padding:46px 30px 30px;
-    text-align:center;
-    position:relative;
-    z-index:1;
-  }
-  .love-hearts{
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-    overflow:hidden;
-    border-radius:inherit;
-    z-index:0;
-  }
-  .love-heart{
-    position:absolute;
-    bottom:15%;
-    font-size:20px;
-    opacity:0;
-    animation:heartFloat 6s ease-in infinite;
-    will-change:transform, opacity;
-    filter:drop-shadow(0 0 6px rgba(255,150,200,.6));
-  }
+  .love-inner{padding:46px 30px 30px;text-align:center;position:relative;z-index:1;}
+  .love-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0;}
+  .love-heart{position:absolute;bottom:15%;font-size:20px;opacity:0;animation:heartFloat 6s ease-in infinite;will-change:transform, opacity;filter:drop-shadow(0 0 6px rgba(255,150,200,.6));}
   @keyframes heartFloat{
     0%   { transform:translateY(0) scale(.6) rotate(0deg); opacity:0; }
     15%  { opacity:.95; }
     85%  { opacity:.95; }
     100% { transform:translateY(-340px) scale(1.15) rotate(20deg); opacity:0; }
   }
-  .love-text{
-    font-size:22px;
-    font-weight:800;
-    line-height:1.5;
-    margin:0 0 28px;
-    color:#fff5fa;
-    letter-spacing:-.01em;
-    position:relative;
-    z-index:1;
-    text-shadow:0 2px 14px rgba(180,40,110,.55);
-  }
-  .love-close{
-    background:linear-gradient(140deg, #ff7eb6, #e0519e);
-    border:none;
-    color:#fff;
-    font:inherit;
-    font-weight:700;
-    font-size:14px;
-    padding:13px 26px;
-    border-radius:14px;
-    cursor:pointer;
-    box-shadow:0 8px 22px -6px rgba(224,81,158,.75), inset 0 1px 0 rgba(255,255,255,.2);
-    transition:.18s;
-    position:relative;
-    z-index:1;
-    letter-spacing:-.01em;
-  }
+  .love-text{font-size:22px;font-weight:800;line-height:1.5;margin:0 0 28px;color:#fff5fa;letter-spacing:-.01em;position:relative;z-index:1;text-shadow:0 2px 14px rgba(180,40,110,.55);}
+  .love-close{background:linear-gradient(140deg, #ff7eb6, #e0519e);border:none;color:#fff;font:inherit;font-weight:700;font-size:14px;padding:13px 26px;border-radius:14px;cursor:pointer;box-shadow:0 8px 22px -6px rgba(224,81,158,.75), inset 0 1px 0 rgba(255,255,255,.2);transition:.18s;position:relative;z-index:1;letter-spacing:-.01em;}
   .love-close:hover{ transform:translateY(-1px); filter:brightness(1.08); }
   .love-close:active{ transform:translateY(0) scale(.98); }
 
@@ -822,7 +737,6 @@
   <footer><span class="tree">🎄</span> С наступающим Новым годом! Данные синхронизируются в облаке между устройствами</footer>
 </div>
 
-<!-- Кто вы -->
 <dialog id="whoDlg">
   <div class="dlg-inner">
     <h3>Кто вы? 🎄</h3>
@@ -834,7 +748,6 @@
   </div>
 </dialog>
 
-<!-- Любовное окошко -->
 <dialog id="loveDlg" class="love-dialog">
   <div class="love-hearts" id="loveHearts"></div>
   <div class="love-inner">
@@ -843,7 +756,6 @@
   </div>
 </dialog>
 
-<!-- Карточка товара -->
 <dialog id="productDlg" class="pc-dialog">
   <div class="dlg-inner pc-inner">
     <div class="pc-image" id="pcImage"></div>
@@ -862,7 +774,6 @@
   </div>
 </dialog>
 
-<!-- Редактирование -->
 <dialog id="editDlg">
   <form method="dialog" id="editForm" class="dlg-inner">
     <h3>Изменить желание</h3>
@@ -895,7 +806,6 @@
   </form>
 </dialog>
 
-<!-- Настройки -->
 <dialog id="settingsDlg">
   <div class="dlg-inner">
     <h3>Настройки</h3>
@@ -926,7 +836,6 @@
   </div>
 </dialog>
 
-<!-- Undo toast -->
 <div class="undo-toast" id="undoToast" hidden>
   <span class="undo-text" id="undoTitle">Удалено</span>
   <button type="button" class="undo-btn" id="undoBtn">Отменить</button>
@@ -977,7 +886,7 @@
     }
   };
 
-  /* ================== СНЕГ НА КАНВАСЕ ================== */
+  /* ================== ФОНОВЫЙ СНЕГ (canvas) ================== */
   (function snow(){
     const canvas = document.getElementById('snowCanvas');
     const ctx = canvas.getContext('2d');
@@ -1033,112 +942,303 @@
     }
   })();
 
-  /* ================== СНЕГ НА ОКНАХ ================== */
-  const snowMap = new Map(); // key -> amount (0..1)
-  const snowBgCache = new Map(); // key -> background CSS string
+  /* ============================================================
+     СНЕГ НА ВЕРХУШКАХ ОКОН — оверлейный canvas
+     Снег "садится" на верхний край каждого окна, как соль на
+     тарелке. При движении курсора в его зоне — разлетается.
+     ============================================================ */
+  let snowCapCanvas, snowCapCtx;
+  const snowZones = new Map(); // key -> { el, width, particles[], spawnTimer }
 
-  function buildSnowBg(){
-    const bgs = [];
-    // Основные пуфы у верхнего края
-    for(let i = 0; i < 16; i++){
-      const x = (i / 16) * 100 + (Math.random() * 10 - 5);
-      const y = -8 + Math.random() * 12;
-      const r = 18 + Math.random() * 22;
-      bgs.push(`radial-gradient(circle ${r.toFixed(0)}px at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(255,255,255,1) 0%, rgba(255,255,255,.9) 35%, rgba(255,255,255,.4) 65%, transparent 100%)`);
-    }
-    // Мелкие снежинки
-    for(let i = 0; i < 8; i++){
-      const x = Math.random() * 100;
-      const y = 15 + Math.random() * 50;
-      const r = 5 + Math.random() * 8;
-      bgs.push(`radial-gradient(circle ${r.toFixed(0)}px at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(255,255,255,.85) 0%, transparent 100%)`);
-    }
-    return bgs.join(',');
+  function initSnowCapCanvas(){
+    snowCapCanvas = document.createElement('canvas');
+    snowCapCanvas.id = 'snowCapCanvas';
+    snowCapCanvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:100;';
+    document.body.appendChild(snowCapCanvas);
+    snowCapCtx = snowCapCanvas.getContext('2d');
+    resizeSnowCapCanvas();
+    window.addEventListener('resize', resizeSnowCapCanvas);
+    requestAnimationFrame(animateSnowCap);
   }
 
-  function getSnowBg(key){
-    if(!snowBgCache.has(key)){
-      snowBgCache.set(key, buildSnowBg());
-    }
-    return snowBgCache.get(key);
+  function resizeSnowCapCanvas(){
+    if(!snowCapCanvas) return;
+    const dpr = window.devicePixelRatio || 1;
+    snowCapCanvas.width = window.innerWidth * dpr;
+    snowCapCanvas.height = window.innerHeight * dpr;
+    snowCapCanvas.style.width = window.innerWidth + 'px';
+    snowCapCanvas.style.height = window.innerHeight + 'px';
+    snowCapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function attachSnow(el, key){
+  function makeSnowFlake(width){
+    // Размер: 60% мелкие "соляные" крупинки, 30% средние, 10% крупные
+    const sizeRoll = Math.random();
+    let r;
+    if(sizeRoll < 0.6) r = 0.4 + Math.random() * 0.6;         // 0.4–1.0 px
+    else if(sizeRoll < 0.9) r = 1.0 + Math.random() * 0.7;    // 1.0–1.7 px
+    else r = 1.7 + Math.random() * 0.7;                       // 1.7–2.4 px
+
+    // Форма: круглая, шестиугольник, снежинка-звёздочка
+    const shapeRoll = Math.random();
+    let shape;
+    if(shapeRoll < 0.65) shape = 'circle';
+    else if(shapeRoll < 0.87) shape = 'hex';
+    else shape = 'star';
+
+    // Высота: больше крупинок у самой кромки, меньше — выше
+    const hRoll = Math.random();
+    let y;
+    if(hRoll < 0.62) y = -(1 + Math.random() * 4);            // 1–5 px выше
+    else if(hRoll < 0.88) y = -(5 + Math.random() * 5);       // 5–10 px выше
+    else y = -(10 + Math.random() * 6);                       // 10–16 px выше
+
+    // Цвет: слегка разные оттенки белого
+    const colorRoll = Math.random();
+    let color;
+    if(colorRoll < 0.6) color = '#ffffff';
+    else if(colorRoll < 0.85) color = '#f8fbff';
+    else color = '#eaf3ff';
+
+    // Отступ от краёв (чтобы снег не висел над закруглёнными углами)
+    const margin = Math.min(18, width * 0.15);
+    const usable = Math.max(1, width - margin * 2);
+
+    return {
+      x: margin + Math.random() * usable,
+      y,
+      vx: 0,
+      vy: 0,
+      r,
+      alpha: 0.55 + Math.random() * 0.45,
+      shape,
+      color,
+      rot: Math.random() * Math.PI * 2
+    };
+  }
+
+  function registerSnowZone(el, key){
     if(!el) return;
-    let amount = snowMap.has(key) ? snowMap.get(key) : 1;
-
-    const existing = el.querySelector(':scope > .snow-layer');
-
-    if(amount <= 0.01){
-      if(existing) existing.remove();
-      return;
-    }
+    const existing = snowZones.get(key);
 
     if(existing){
-      existing.style.opacity = amount;
+      if(existing.el === el) return;
+      // Элемент перерисовался: переносим частицы, слегка сжимая по ширине
+      const newRect = el.getBoundingClientRect();
+      if(newRect.width > 0 && existing.width > 0){
+        const ratio = newRect.width / existing.width;
+        for(const p of existing.particles){ p.x *= ratio; }
+        existing.width = newRect.width;
+      }
+      existing.el = el;
       return;
     }
 
-    const cs = getComputedStyle(el);
-    if(cs.position === 'static'){
-      el.style.position = 'relative';
+    const rect = el.getBoundingClientRect();
+    if(rect.width < 20) return; // слишком узко — пропускаем
+
+    const zone = {
+      el,
+      width: rect.width,
+      particles: [],
+      spawnTimer: null
+    };
+    snowZones.set(key, zone);
+
+    // Несколько стартовых крупинок, чтобы не ждать
+    const initialTarget = Math.min(55, Math.max(10, Math.floor(rect.width / 7)));
+    for(let i = 0; i < Math.min(3, initialTarget); i++){
+      zone.particles.push(makeSnowFlake(rect.width));
     }
 
-    const layer = document.createElement('div');
-    layer.className = 'snow-layer';
-    layer.style.opacity = amount;
-    layer.style.background = getSnowBg(key);
-    el.appendChild(layer);
+    // Постепенно досыпаем снег
+    zone.spawnTimer = setInterval(() => {
+      const cur = zone.el;
+      if(!cur || !document.body.contains(cur)){
+        clearInterval(zone.spawnTimer);
+        snowZones.delete(key);
+        return;
+      }
+      const r = cur.getBoundingClientRect();
+      if(r.width < 20) return;
 
-    if(!el.dataset.snowBound){
-      el.dataset.snowBound = '1';
-      let lastX = null, lastY = null;
-
-      el.addEventListener('pointermove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const relY = e.clientY - rect.top;
-        const snowZone = Math.min(60, Math.max(25, rect.height * 0.4));
-
-        if(relY > snowZone){
-          lastX = null; lastY = null;
-          return;
+      const target = Math.min(55, Math.max(10, Math.floor(r.width / 7)));
+      if(zone.particles.length < target){
+        const n = 1 + Math.floor(Math.random() * 2);
+        for(let i = 0; i < n && zone.particles.length < target; i++){
+          zone.particles.push(makeSnowFlake(r.width));
         }
-
-        if(lastX === null){
-          lastX = e.clientX; lastY = e.clientY;
-          return;
-        }
-
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        const dist = Math.hypot(dx, dy);
-        lastX = e.clientX; lastY = e.clientY;
-
-        if(dist < 4) return;
-
-        let amt = snowMap.has(key) ? snowMap.get(key) : 1;
-        if(amt <= 0) return;
-
-        amt = Math.max(0, amt - dist * 0.004);
-        snowMap.set(key, amt);
-
-        const curLayer = el.querySelector(':scope > .snow-layer');
-        if(curLayer){
-          curLayer.style.opacity = amt;
-          if(amt <= 0){
-            setTimeout(() => curLayer.remove(), 320);
-          }
-        }
-      });
-    }
+      }
+    }, 150);
   }
 
+  function drawFlake(ctx, p, sx, sy){
+    ctx.save();
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color;
+    ctx.translate(sx, sy);
+    ctx.rotate(p.rot);
+
+    if(p.shape === 'circle'){
+      ctx.beginPath();
+      ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    } else if(p.shape === 'hex'){
+      ctx.beginPath();
+      for(let j = 0; j < 6; j++){
+        const a = j * Math.PI / 3;
+        const x = Math.cos(a) * p.r;
+        const y = Math.sin(a) * p.r;
+        j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      // 6-конечная звёздочка
+      ctx.beginPath();
+      for(let j = 0; j < 12; j++){
+        const a = j * Math.PI / 6;
+        const rad = j % 2 === 0 ? p.r : p.r * 0.35;
+        const x = Math.cos(a) * rad;
+        const y = Math.sin(a) * rad;
+        j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function animateSnowCap(){
+    const c = snowCapCtx;
+    const W = window.innerWidth, H = window.innerHeight;
+    c.clearRect(0, 0, W, H);
+
+    if(snowZones.size > 0){
+      for(const [key, zone] of snowZones){
+        const el = zone.el;
+        if(!el || !document.body.contains(el)) continue;
+
+        const rect = el.getBoundingClientRect();
+        if(rect.width === 0 || rect.height === 0) continue;
+        if(rect.bottom < -20 || rect.top > H + 20) continue;
+
+        const particles = zone.particles;
+
+        for(let i = particles.length - 1; i >= 0; i--){
+          const p = particles[i];
+          const moving = p.vx !== 0 || p.vy !== 0;
+
+          if(moving){
+            // Физика
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.88;
+            p.vy *= 0.88;
+            p.vy += 0.18;             // гравитация тянет вниз
+            p.rot += p.vx * 0.05;     // лёгкое вращение в полёте
+
+            if(Math.abs(p.vx) < 0.02 && Math.abs(p.vy) < 0.02){
+              p.vx = 0; p.vy = 0;
+            }
+
+            // Убираем, если вылетел за пределы зоны
+            if(p.x < 0 || p.x > rect.width || p.y > 4){
+              particles.splice(i, 1);
+              continue;
+            }
+          }
+
+          const sx = rect.left + p.x;
+          const sy = rect.top + p.y;
+          drawFlake(c, p, sx, sy);
+        }
+      }
+    }
+
+    requestAnimationFrame(animateSnowCap);
+  }
+
+  /* ---------- смахивание снега курсором ---------- */
+  let brushLastX = null, brushLastY = null;
+  let brushThrottle = 0;
+
+  document.addEventListener('pointermove', (e) => {
+    // Если курсор над открытым диалогом — не смахиваем
+    if(e.target && typeof e.target.closest === 'function' && e.target.closest('dialog')){
+      brushLastX = null; brushLastY = null;
+      return;
+    }
+
+    const now = performance.now();
+    if(now - brushThrottle < 16) return; // ~60 Гц максимум
+    brushThrottle = now;
+
+    const mx = e.clientX, my = e.clientY;
+    if(brushLastX === null){
+      brushLastX = mx; brushLastY = my;
+      return;
+    }
+
+    const dx = Math.max(-60, Math.min(60, mx - brushLastX));
+    const dy = Math.max(-60, Math.min(60, my - brushLastY));
+    const speed = Math.hypot(dx, dy);
+    brushLastX = mx; brushLastY = my;
+
+    if(speed < 1.2) return; // слишком медленно — не смахиваем
+
+    for(const [key, zone] of snowZones){
+      const el = zone.el;
+      if(!el || !document.body.contains(el)) continue;
+      const rect = el.getBoundingClientRect();
+      if(rect.width === 0) continue;
+
+      // Курсор должен быть в зоне снега: чуть выше элемента
+      if(my < rect.top - 22 || my > rect.top + 4) continue;
+      if(mx < rect.left - 6 || mx > rect.right + 6) continue;
+
+      const brushRadius = 22;
+
+      for(const p of zone.particles){
+        const px = rect.left + p.x;
+        const py = rect.top + p.y;
+        const distX = px - mx;
+        const distY = py - my;
+        const dist = Math.hypot(distX, distY);
+
+        if(dist < brushRadius){
+          const strength = 1 - dist / brushRadius;
+          const dirX = distX >= 0 ? 1 : -1;
+
+          // Толчок в сторону — умеренный, чтобы не улетало далеко
+          p.vx += dirX * strength * (0.55 + speed * 0.045);
+          p.vy += -strength * 0.2; // лёгкий подскок вверх
+
+          // Немного случайного вращения
+          p.rot += (Math.random() - 0.5) * 0.35;
+        }
+      }
+    }
+  });
+
+  /* ---------- регистрация зон на всех нужных окнах ---------- */
   function applySnowToAll(){
-    attachSnow($('#addForm'), 'add-form');
-    attachSnow($('.search'), 'search');
-    attachSnow($('.view-toggle'), 'view-toggle');
-    $$('.tab').forEach(tab => attachSnow(tab, 'tab-' + tab.dataset.tab));
-    $$('.card').forEach(card => attachSnow(card, 'card-' + card.dataset.id));
+    const addForm = document.getElementById('addForm');
+    if(addForm) registerSnowZone(addForm, 'add-form');
+
+    const search = document.querySelector('.search');
+    if(search) registerSnowZone(search, 'search');
+
+    const viewToggle = document.querySelector('.view-toggle');
+    if(viewToggle) registerSnowZone(viewToggle, 'view-toggle');
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      if(tab.dataset.tab) registerSnowZone(tab, 'tab-' + tab.dataset.tab);
+    });
+
+    document.querySelectorAll('.card').forEach(card => {
+      if(card.dataset.id) registerSnowZone(card, 'card-' + card.dataset.id);
+    });
   }
 
   /* ================== СЖАТИЕ ФОТО ================== */
@@ -1616,7 +1716,6 @@
 
   $('#pendingClear').addEventListener('click', clearPendingImage);
 
-  /* ---------- любовное окошко ---------- */
   function openLoveDialog(){
     const container = $('#loveHearts');
     container.innerHTML = '';
@@ -2108,6 +2207,8 @@
     }
   });
 
+  /* ---------- init ---------- */
+  initSnowCapCanvas();
   updateViewToggle();
   renderAll();
   if(!state.meSet && !fromUrl){
