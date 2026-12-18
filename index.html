@@ -26,7 +26,6 @@
     -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
     letter-spacing:-0.005em;background:#070b1c;min-height:100vh;position:relative;overflow-x:hidden;
   }
-  /* ===== НОВОГОДНИЙ ФОН ===== */
   .night-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:
     radial-gradient(1200px 700px at 50% -15%, rgba(99,102,241,.35), transparent 55%),
     radial-gradient(900px 600px at 15% 8%, rgba(139,92,246,.28), transparent 55%),
@@ -75,7 +74,6 @@
   .trees{position:fixed;bottom:0;left:0;right:0;width:100%;height:clamp(120px,22vh,230px);pointer-events:none;z-index:0;}
   #snowCanvas{position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%;}
 
-  /* ===== ГИРЛЯНДА ===== */
   .garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:6;pointer-events:none;display:flex;justify-content:center;}
   .garland-wire{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent, rgba(232,183,58,.35) 10%, rgba(232,183,58,.35) 90%, transparent);filter:blur(.5px);}
   .lights{display:flex;gap:14px;padding-top:2px;align-items:flex-start;}
@@ -92,7 +90,6 @@
 
   .container{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:42px 16px 100px}
 
-  /* ===== БАННЕР НАСТРОЙКИ ===== */
   #setupBanner{
     display:none;position:fixed;top:0;left:0;right:0;z-index:100;
     background:linear-gradient(90deg,#dc2626,#b91c1c);color:#fff;padding:12px 20px;text-align:center;
@@ -103,9 +100,7 @@
     background:rgba(255,255,255,.2);border:none;color:#fff;padding:5px 12px;border-radius:8px;
     cursor:pointer;margin-left:12px;font-size:12.5px;font-weight:600;
   }
-  #setupBanner button:hover{background:rgba(255,255,255,.3)}
 
-  /* ===== HEADER ===== */
   header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:13px}
   .logo{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:24px;flex:none;
@@ -178,6 +173,28 @@
   .row-sub input{flex:1;min-width:140px;font-size:14px;padding:10px 13px}
   .lbl{font-size:12px;color:var(--muted);flex:none;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 
+  /* photo row in add form */
+  .row-media{display:flex;gap:10px;align-items:stretch;margin-top:10px;flex-wrap:wrap;}
+  .photo-btn{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    background:#fff;border-radius:11px;padding:9px 14px;font:inherit;font-size:13px;
+    font-weight:600;color:var(--ink);cursor:pointer;transition:.18s;white-space:nowrap;flex:none;
+  }
+  .photo-btn:hover{background:#f6f7fb;border-color:var(--line-2);transform:translateY(-1px)}
+  .photo-btn:active{transform:translateY(0) scale(.98)}
+  .pending-media{
+    display:flex;gap:10px;align-items:center;padding:8px 10px;flex:1;min-width:220px;
+    background:#f6f8ff;border:1px solid var(--line);border-radius:12px;
+    animation:fadeIn .25s ease;
+  }
+  .pending-media[hidden]{display:none;}
+  .pending-img{width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:none;background:#eef1fb;}
+  .pending-info{flex:1;min-width:0;}
+  .pending-title{font-size:13px;font-weight:600;color:var(--ink);}
+  .pending-src{font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .pending-clear{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:.18s;flex:none;}
+  .pending-clear:hover{background:#fff0f3;color:#be123c;border-color:#f8d3dc}
+
   .btn-primary{border:none;border-radius:var(--radius);padding:13px 24px;font:inherit;font-weight:700;
     font-size:14.5px;color:#fff;cursor:pointer;white-space:nowrap;letter-spacing:-.01em;
     background:linear-gradient(140deg,var(--accent),var(--accent2));
@@ -233,10 +250,13 @@
   .card.from-a{border-left:3px solid var(--a2)}
   .card.from-b{border-left:3px solid var(--b2)}
 
-  .media{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;
+  /* media box — bigger now to fit images */
+  .media{width:64px;height:64px;border-radius:14px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;
     background:linear-gradient(150deg,#f6f8ff,#eef1fb);border:1px solid rgba(20,25,45,.05);box-shadow:inset 0 1px 0 #fff;}
-  .media .fallback{font-size:19px;filter:saturate(1.1)}
-  .media img{position:absolute;width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.1))}
+  .media .fallback{font-size:24px;filter:saturate(1.1);line-height:1}
+  .media img.icon{position:absolute;width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.1))}
+  .media .thumb{width:100%;height:100%;object-fit:cover;border-radius:inherit;}
+  .media.has-image{background:#eef1fb;border:none;box-shadow:0 2px 8px rgba(20,25,45,.12);}
 
   .card-body{flex:1;min-width:0;color:var(--ink)}
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -286,7 +306,7 @@
   .dlg-inner h3{margin:0 0 18px;font-size:18px;letter-spacing:-.02em}
   .field{display:block;margin-bottom:13px}
   .field > span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-  .field input{font-size:14px;padding:11px 13px}
+  .field input[type=text]{font-size:14px;padding:11px 13px}
   select{width:100%;padding:11px 13px;border-radius:var(--radius);border:1.5px solid var(--line);
     font:inherit;font-size:14px;background:#fbfcff;color:var(--ink);outline:none;transition:.18s;font-weight:500;}
   select:focus{border-color:var(--a2);background:#fff;box-shadow:0 0 0 4px var(--a-glow)}
@@ -294,6 +314,16 @@
   .check input{width:18px;height:18px;accent-color:var(--a2);cursor:pointer}
   .dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
   .dlg-actions .act{padding:10px 16px;font-size:13.5px}
+
+  /* edit dialog image */
+  .photo-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+  .photo-row input[type=text]{flex:1;min-width:140px;font-size:13px;padding:9px 11px;}
+  .photo-preview-wrap{display:flex;gap:10px;align-items:center;padding:8px 10px;background:#f6f8ff;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;}
+  .photo-preview-wrap[hidden]{display:none;}
+  .photo-preview{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:none;background:#eef1fb;}
+  .photo-preview-info{flex:1;min-width:0;}
+  .photo-preview-title{font-size:13px;font-weight:600;color:var(--ink);}
+  .photo-preview-sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
 
   .who-sub{font-size:13px;color:var(--muted);margin:-8px 0 18px;line-height:1.5;font-weight:500}
   .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
@@ -337,6 +367,7 @@
     .dlg-inner{padding:20px}
     .who-grid{grid-template-columns:1fr}
     .moon{width:50px;height:50px;top:6%;right:6%}
+    .media{width:56px;height:56px}
   }
 </style>
 </head>
@@ -344,11 +375,10 @@
 
 <div id="setupBanner">
   ⚠️ Firebase не настроен — данные сохраняются только локально и не синхронизируются.
-  Откройте файл и заполните <b>firebaseConfig</b> в начале скрипта (инструкция в чате).
+  Откройте файл и заполните <b>firebaseConfig</b> в начале скрипта.
   <button onclick="this.parentElement.style.display='none'">Скрыть</button>
 </div>
 
-<!-- ================== НОВОГОДНИЙ ФОН ================== -->
 <div class="night-bg" aria-hidden="true"></div>
 <div class="stars" aria-hidden="true"></div>
 <div class="moon" aria-hidden="true"></div>
@@ -435,6 +465,18 @@
       <span class="lbl">Кому</span>
       <div class="owner-toggle" id="ownerToggle"></div>
     </div>
+    <div class="row-media">
+      <button type="button" class="photo-btn" id="photoBtn">📷 Прикрепить фото</button>
+      <input type="file" id="imageFile" accept="image/*" hidden>
+      <div class="pending-media" id="pendingMedia" hidden>
+        <img class="pending-img" id="pendingImg" alt="">
+        <div class="pending-info">
+          <div class="pending-title">Фото прикреплено</div>
+          <div class="pending-src" id="pendingSrc"></div>
+        </div>
+        <button type="button" class="pending-clear" id="pendingClear">Убрать</button>
+      </div>
+    </div>
     <div class="hint" id="hint"></div>
   </form>
 
@@ -472,6 +514,24 @@
     <label class="field"><span>Ссылка на товар</span><input type="text" id="eUrl" placeholder="https://…"></label>
     <label class="field"><span>Цена</span><input type="text" id="ePrice"></label>
     <label class="field"><span>Заметка</span><input type="text" id="eNote"></label>
+
+    <div class="field">
+      <span>Фото</span>
+      <div class="photo-preview-wrap" id="eImageWrap" hidden>
+        <img id="eImageThumb" class="photo-preview" alt="">
+        <div class="photo-preview-info">
+          <div class="photo-preview-title">Фото прикреплено</div>
+          <div class="photo-preview-sub" id="eImageInfo">…</div>
+        </div>
+        <button type="button" class="pending-clear" id="eImageClear">Убрать</button>
+      </div>
+      <div class="photo-row">
+        <button type="button" class="photo-btn" id="eImageBtn">📷 Заменить</button>
+        <input type="text" id="eImageUrl" placeholder="или URL картинки">
+      </div>
+      <input type="file" id="eImageFile" accept="image/*" hidden>
+    </div>
+
     <label class="field"><span>Чей список</span><select id="eOwner"></select></label>
     <label class="check"><input type="checkbox" id="eDone"> Уже куплено</label>
     <div class="dlg-actions">
@@ -486,7 +546,6 @@
     <h3>Настройки</h3>
     <label class="field"><span>Первый человек</span><input type="text" id="nameA"></label>
     <label class="field"><span>Второй человек</span><input type="text" id="nameB"></label>
-
     <div class="links-box">
       <div class="links-title">Личные ссылки</div>
       <div class="link-row">
@@ -500,7 +559,6 @@
         <button type="button" class="copy" data-copy="b">Копировать</button>
       </div>
     </div>
-
     <div class="dlg-actions" style="justify-content:flex-start">
       <button type="button" class="act" id="exportBtn">⬇ Экспорт</button>
       <button type="button" class="act" id="importBtn">⬆ Импорт</button>
@@ -513,7 +571,7 @@
   </div>
 </dialog>
 
-<!-- ================== FIREBASE SDK ================== -->
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -523,21 +581,18 @@
 
   /* ============================================================
      ⚠️  ВАЖНО: ВСТАВЬТЕ СЮДА СВОЙ firebaseConfig
-     В Firebase Console → Project settings → Your apps → SDK setup
-     Скопируйте весь объект firebaseConfig и замените блок ниже.
      ============================================================ */
   const firebaseConfig = {
-  apiKey: "AIzaSyARkAnK5MNCT9aMRsHkhX6ThNsG5fOBQok",
-  authDomain: "wishlist-2e598.firebaseapp.com",
-  databaseURL: "https://wishlist-2e598-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "wishlist-2e598",
-  storageBucket: "wishlist-2e598.firebasestorage.app",
-  messagingSenderId: "922526273352",
-  appId: "1:922526273352:web:0bb2c4e8fa02ee89342d7d"
-};
+    apiKey: "ВАШ_API_KEY",
+    authDomain: "ваш-проект.firebaseapp.com",
+    databaseURL: "https://ваш-проект-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "ваш-проект",
+    storageBucket: "ваш-проект.appspot.com",
+    messagingSenderId: "000000000000",
+    appId: "1:000000000000:web:0000000000000000000000"
+  };
   /* ============================================================ */
 
-  // Проверяем, вписал ли пользователь реальные значения
   const CONFIGURED = !!(firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('ВАШ_')
     && firebaseConfig.databaseURL && !firebaseConfig.databaseURL.includes('ваш-проект'));
 
@@ -546,22 +601,28 @@
     try {
       firebase.initializeApp(firebaseConfig);
       db = firebase.database();
-    } catch(e) {
-      console.error('Firebase init error:', e);
-    }
+    } catch(e) { console.error('Firebase init error:', e); }
   } else {
-    console.warn('⚠️ Firebase не настроен. Заполните firebaseConfig в коде.');
+    console.warn('⚠️ Firebase не настроен.');
     document.getElementById('setupBanner').style.display = 'block';
   }
-
   const useFirebase = !!(db && CONFIGURED);
+
+  // Глобальный хелпер для битых картинок
+  window.__imgErr = function(el){
+    const parent = el.parentElement;
+    el.remove();
+    if (parent && !parent.querySelector('.fallback')) {
+      parent.classList.remove('has-image');
+      parent.insertAdjacentHTML('beforeend', '<span class="fallback">🖼️</span>');
+    }
+  };
 
   /* ================== СНЕГ ================== */
   (function snow(){
     const canvas = document.getElementById('snowCanvas');
     const ctx = canvas.getContext('2d');
     let W, H, flakes = [];
-
     function resize(){
       W = canvas.width  = window.innerWidth * devicePixelRatio;
       H = canvas.height = window.innerHeight * devicePixelRatio;
@@ -581,7 +642,6 @@
         });
       }
     }
-
     function draw(){
       ctx.clearRect(0, 0, W, H);
       for(const f of flakes){
@@ -600,7 +660,6 @@
       ctx.shadowBlur = 0;
       requestAnimationFrame(draw);
     }
-
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     resize();
     window.addEventListener('resize', resize);
@@ -615,6 +674,64 @@
     }
   })();
 
+  /* ================== УТИЛИТЫ ДЛЯ КАРТИНОК ================== */
+
+  // Сжатие изображения (file → data URL)
+  function compressImage(file, maxSize, quality){
+    maxSize = maxSize || 500;
+    quality = quality || 0.75;
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > height && width > maxSize) {
+            height = Math.round(height * maxSize / width);
+            width = maxSize;
+          } else if (height > maxSize) {
+            width = Math.round(width * maxSize / height);
+            height = maxSize;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          try {
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch(e) { reject(e); }
+        };
+        img.onerror = () => reject(new Error('Invalid image'));
+        img.src = e.target.result;
+      };
+      reader.onerror = () => reject(new Error('Read error'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Автозагрузка картинки с сайта-товара через Microlink API
+  async function fetchProductImage(productUrl){
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const res = await fetch(
+        `https://api.microlink.io/?url=${encodeURIComponent(productUrl)}`,
+        { signal: controller.signal }
+      );
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data && data.status === 'success' && data.data && data.data.image && data.data.image.url) {
+        return data.data.image.url;
+      }
+      return null;
+    } catch(e) {
+      clearTimeout(timer);
+      return null;
+    }
+  }
+
   /* ================== ПРИЛОЖЕНИЕ ================== */
   const KEY = 'couple-wishlist-v1';
   const $  = (s, r=document) => r.querySelector(s);
@@ -625,9 +742,8 @@
   const esc     = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const initial = s => (String(s || '?').trim()[0] || '?').toUpperCase();
 
-  function defaults(){ return { people:{ a:'Лизок', b:'Даня' }, me:'a', meSet:false, items:[] }; }
+  function defaults(){ return { people:{ a:'Аня', b:'Максим' }, me:'a', meSet:false, items:[] }; }
 
-  /* ---------- localStorage (для me/meSet, а в local-режиме — для всего) ---------- */
   function saveLocal(){
     try {
       if (useFirebase) {
@@ -638,20 +754,21 @@
           me: state.me, meSet: state.meSet
         }));
       }
-    } catch(e){}
+    } catch(e){
+      if (e && e.name === 'QuotaExceededError') {
+        console.warn('Локальное хранилище переполнено. Добавляйте фото меньшего размера или подключите Firebase.');
+      }
+    }
   }
 
-  /* ---------- state ---------- */
   let state = defaults();
 
-  // 1) сначала подтягиваем личные настройки из localStorage (me/meSet)
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed.me === 'a' || parsed.me === 'b') state.me = parsed.me;
       state.meSet = !!parsed.meSet;
-      // В локальном режиме (без Firebase) — грузим и данные оттуда же
       if (!useFirebase) {
         if (parsed.people) state.people = parsed.people;
         if (Array.isArray(parsed.items)) state.items = parsed.items;
@@ -659,7 +776,6 @@
     }
   } catch(e){}
 
-  // 2) Firebase: слушаем изменения в облаке
   if (useFirebase) {
     db.ref('wishlist').on('value', snapshot => {
       const data = snapshot.val();
@@ -674,24 +790,19 @@
       } else {
         state.items = [];
       }
-      // нормализуем старые записи (на случай миграции)
       state.items.forEach(it => {
         if(!it.owner) it.owner = 'a';
         if(!it.addedBy) it.addedBy = it.owner;
       });
       renderAll();
-    }, error => {
-      console.error('Firebase read error:', error);
-    });
+    }, error => { console.error('Firebase read error:', error); });
 
-    // Первичная инициализация дефолтных имён (один раз)
     db.ref('wishlist/people').once('value').then(snap => {
       if (!snap.val()) {
         db.ref('wishlist/people').set({ a: 'Аня', b: 'Максим' });
       }
     }).catch(err => console.error('Firebase init error:', err));
 
-    // Индикатор синхронизации
     const syncEl = $('#syncStatus');
     syncEl.style.display = 'inline-flex';
     db.ref('.info/connected').on('value', snap => {
@@ -700,14 +811,12 @@
       syncEl.querySelector('.sync-label').textContent = connected ? 'Синхронизировано' : 'Офлайн';
     });
   } else {
-    // Локальный режим: показываем бейдж
     const syncEl = $('#syncStatus');
     syncEl.style.display = 'inline-flex';
     syncEl.classList.add('local');
     syncEl.querySelector('.sync-label').textContent = 'Локально';
   }
 
-  /* ---------- URL: ?as=a / ?as=b ---------- */
   function currentFromUrl(){
     try {
       const p = new URLSearchParams(location.search).get('as');
@@ -718,7 +827,11 @@
   const fromUrl = currentFromUrl();
   if (fromUrl) { state.me = fromUrl; state.meSet = true; saveLocal(); }
 
-  const ui = { tab:'mine', q:'', target: state.me };
+  const ui = {
+    tab:'mine', q:'', target: state.me,
+    pendingImage: '', pendingImageInfo: '',
+    urlFetchedOnce: false
+  };
 
   /* ---------- запись в Firebase ---------- */
   function addItemToStorage(item){
@@ -888,10 +1001,18 @@
     }
     if(it.done) badges += `<span class="badge done">✓ куплено</span>`;
 
-    const media = `<div class="media">
-        <span class="fallback">${host ? '🔗' : '🎁'}</span>
-        ${host ? `<img src="https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(host)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+    let media;
+    if (it.image) {
+      media = `<div class="media has-image">
+        <img class="thumb" src="${esc(it.image)}" alt="" loading="lazy" onerror="__imgErr(this)">
       </div>`;
+    } else {
+      media = `<div class="media">
+        <span class="fallback">${host ? '🔗' : '🎁'}</span>
+        ${host ? `<img class="icon" src="https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(host)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+      </div>`;
+    }
+
     const title = it.url
       ? `<a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>`
       : `<div class="card-title">${esc(it.title)}</div>`;
@@ -958,6 +1079,37 @@
     renderList();
   }
 
+  /* ---------- pending image (add form) ---------- */
+  function setPendingImage(url, info){
+    ui.pendingImage = url;
+    ui.pendingImageInfo = info || '';
+    $('#pendingImg').src = url;
+    $('#pendingSrc').textContent = info || '';
+    $('#pendingMedia').hidden = false;
+  }
+  function clearPendingImage(){
+    ui.pendingImage = '';
+    ui.pendingImageInfo = '';
+    $('#pendingImg').removeAttribute('src');
+    $('#pendingMedia').hidden = true;
+  }
+
+  $('#photoBtn').addEventListener('click', () => $('#imageFile').click());
+
+  $('#imageFile').addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImage(file);
+      setPendingImage(dataUrl, 'Загружено с устройства');
+    } catch(err) {
+      alert('Не удалось обработать фото');
+    }
+    e.target.value = '';
+  });
+
+  $('#pendingClear').addEventListener('click', clearPendingImage);
+
   /* ---------- смена личности ---------- */
   function openWho(){ renderWho(); $('#whoDlg').showModal(); }
   $('#meChip').addEventListener('click', openWho);
@@ -998,6 +1150,7 @@
       url: url || '',
       price: $('#priceInput').value.trim(),
       note: $('#noteInput').value.trim(),
+      image: ui.pendingImage || '',
       owner: target,
       addedBy: state.me,
       done: false,
@@ -1011,20 +1164,52 @@
     $('#priceInput').value = '';
     $('#noteInput').value = '';
     $('#hint').classList.remove('show');
+    clearPendingImage();
+    ui.urlFetchedOnce = false;
 
     ui.tab = (target === state.me) ? 'mine' : 'outgoing';
     renderTabs(); renderList();
     inp.focus();
   });
 
+  /* автозагрузка картинки по URL + подсказка */
+  let fetchDebounce;
   $('#itemInput').addEventListener('input', () => {
-    const url = asUrl($('#itemInput').value.trim());
+    clearTimeout(fetchDebounce);
+    const v = $('#itemInput').value.trim();
+    const url = asUrl(v);
     const h = $('#hint');
-    if(url && ui.target === state.me){
+
+    // подсказка про ссылку
+    if (url && ui.target === state.me) {
       h.textContent = `🔗 Будет добавлено как ссылка · ${hostOf(url)}`;
       h.classList.add('show');
     } else {
       updateHint();
+    }
+
+    // автозагрузка картинки
+    if (url && !ui.pendingImage && !ui.urlFetchedOnce) {
+      fetchDebounce = setTimeout(async () => {
+        if ($('#itemInput').value.trim() !== v) return;
+        if (ui.pendingImage) return;
+
+        ui.urlFetchedOnce = true;
+        if (ui.target === state.me) {
+          h.textContent = `🔗 ${hostOf(url)} · ищем фото…`;
+          h.classList.add('show');
+        }
+
+        const imgUrl = await fetchProductImage(url);
+
+        if (imgUrl && !ui.pendingImage) {
+          setPendingImage(imgUrl, 'Фото с ' + hostOf(url));
+        }
+
+        if ($('#itemInput').value.trim() === v && ui.target === state.me) {
+          h.textContent = `🔗 Будет добавлено как ссылка · ${hostOf(url)}`;
+        }
+      }, 800);
     }
   });
 
@@ -1070,6 +1255,7 @@
 
   /* ---------- редактирование ---------- */
   let editingId = null;
+  let editImage = '';
 
   function openEdit(item){
     editingId = item.id;
@@ -1080,8 +1266,54 @@
     $('#eOwner').innerHTML = ['a','b'].map(p => `<option value="${p}">${esc(state.people[p])}</option>`).join('');
     $('#eOwner').value = item.owner;
     $('#eDone').checked = !!item.done;
+
+    editImage = item.image || '';
+    if (editImage && !editImage.startsWith('data:')) {
+      $('#eImageUrl').value = editImage;
+    } else {
+      $('#eImageUrl').value = '';
+    }
+    renderEditImagePreview();
+
     $('#editDlg').showModal();
   }
+
+  function renderEditImagePreview(){
+    if (editImage) {
+      $('#eImageThumb').src = editImage;
+      $('#eImageWrap').hidden = false;
+      $('#eImageInfo').textContent = editImage.startsWith('data:') ? 'Загруженное фото' : 'Из ссылки';
+    } else {
+      $('#eImageWrap').hidden = true;
+    }
+  }
+
+  $('#eImageBtn').addEventListener('click', () => $('#eImageFile').click());
+
+  $('#eImageFile').addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImage(file);
+      editImage = dataUrl;
+      $('#eImageUrl').value = '';
+      renderEditImagePreview();
+    } catch(err) {
+      alert('Не удалось обработать фото');
+    }
+    e.target.value = '';
+  });
+
+  $('#eImageUrl').addEventListener('input', e => {
+    editImage = e.target.value.trim();
+    renderEditImagePreview();
+  });
+
+  $('#eImageClear').addEventListener('click', () => {
+    editImage = '';
+    $('#eImageUrl').value = '';
+    renderEditImagePreview();
+  });
 
   $('#eCancel').addEventListener('click', () => $('#editDlg').close());
 
@@ -1092,12 +1324,14 @@
       it.url = asUrl($('#eUrl').value) || '';
       it.price = $('#ePrice').value.trim();
       it.note = $('#eNote').value.trim();
+      it.image = editImage || '';
       it.owner = $('#eOwner').value;
       it.done = $('#eDone').checked;
       if(it.done && !it.doneAt) it.doneAt = Date.now();
       updateItemInStorage(it);
     }
     editingId = null;
+    editImage = '';
   });
 
   /* ---------- настройки ---------- */
@@ -1178,6 +1412,7 @@
           url: i.url || '',
           price: i.price || '',
           note: i.note || '',
+          image: i.image || '',
           owner: (i.owner === 'b' ? 'b' : 'a'),
           addedBy: (i.addedBy === 'b' ? 'b' : (i.addedBy === 'a' ? 'a' : (i.owner === 'b' ? 'b' : 'a'))),
           done: !!i.done,
@@ -1223,7 +1458,6 @@
     }
   });
 
-  /* ---------- init ---------- */
   renderAll();
   if(!state.meSet && !fromUrl){
     setTimeout(openWho, 300);
